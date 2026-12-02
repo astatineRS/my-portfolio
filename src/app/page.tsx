@@ -1,8 +1,10 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
+import ToolStrip from '@/components/ToolStrip';
 import Syinq from '@/components/Syinq';
 import CaseFiles from '@/components/CaseFiles';
 import Agents from '@/components/Agents';
+import Craft from '@/components/Craft';
 import Record from '@/components/Record';
 import Contact from '@/components/Contact';
 
@@ -15,8 +17,10 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <ToolStrip />
         <Syinq />
         <CaseFiles />
+        <Craft />
         <Agents />
         <Record />
         <Contact />

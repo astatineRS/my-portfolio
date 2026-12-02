@@ -82,7 +82,8 @@ export const cases: Record<string, CaseFile> = {
       'Brand work for an Ayurveda supplement company: a full design system, the storefront pages, and packaging for Shahjeet honey shilajit sticks.',
     role: 'Brand, packaging and web design',
     scope: ['Design system', 'Storefront', 'Packaging'],
-    status: 'Designed',
+    status: 'Live',
+    href: 'https://www.3tattava.com',
   },
   salon: {
     id: 'salon',
@@ -176,4 +177,55 @@ export const certifications = [
   { title: 'AWS Cloud Quest: Cloud Practitioner', issuer: 'AWS', href: 'https://www.credly.com/badges/45b0188b-24aa-45d6-ab35-ba87fc5cef7c/linked_in' },
   { title: 'Career Edge, Young Professional', issuer: 'TCS iON' },
   { title: 'Improving Deep Neural Networks', issuer: 'DeepLearning.AI' },
+];
+
+export const tools = [
+  { name: 'ChatGPT', logo: '/logos/chatgpt.svg' },
+  { name: 'Claude', logo: '/logos/claude.svg' },
+  { name: 'Claude Code', logo: '/logos/claude-code.svg' },
+  { name: 'Gemini', logo: '/logos/gemini.svg' },
+  { name: 'Figma', logo: '/logos/figma.svg' },
+  { name: 'Cursor', logo: '/logos/cursor.svg' },
+  { name: 'GitHub', logo: '/logos/github.svg' },
+  { name: 'GitHub Copilot', logo: '/logos/copilot.svg' },
+  { name: 'Firebase', logo: '/logos/firebase.svg' },
+  { name: 'Supabase', logo: '/logos/supabase.svg' },
+  { name: 'n8n', logo: '/logos/n8n.svg' },
+  { name: 'Notion', logo: '/logos/notion.svg' },
+  { name: 'Slack', logo: '/logos/slack.svg' },
+  { name: 'Canva', logo: '/logos/canva.svg' },
+  { name: 'Framer', logo: '/logos/framer.svg' },
+  { name: 'Next.js', logo: '/logos/nextjs.svg' },
+  { name: 'Tailwind CSS', logo: '/logos/tailwind.svg' },
+  { name: 'Vercel', logo: '/logos/vercel.svg' },
+  { name: 'Netlify', logo: '/logos/netlify.svg' },
+  { name: 'Mapbox', logo: '/logos/mapbox.svg' },
+  { name: 'FFmpeg', logo: '/logos/ffmpeg.svg' },
+  { name: 'Remotion', logo: '/logos/remotion.svg' },
+] as const;
+
+export const logoOf = (name: string) => tools.find((t) => t.name === name)?.logo ?? '';
+
+export type RecordKind = 'Role' | 'Milestone' | 'Award' | 'Education';
+export const timeline: { year: string; kind: RecordKind; title: string; org?: string; note: string }[] = [
+  { year: '2021', kind: 'Education', title: 'Started B.Tech in Computer Science', org: 'Bennett University', note: 'Cybersecurity specialisation. Graduated in 2025 with a CGPA of 8.4.' },
+  { year: '2021', kind: 'Role', title: 'Campus design lead', org: 'BU Sports Committee, Silhouette, Alan Turing Club', note: 'Visual identity and event communication. Also worked Mood Indigo operations at IIT Bombay.' },
+  { year: '2022', kind: 'Role', title: 'Co-convener, Bennovate E-Summit', org: 'Bennett University', note: 'Helped run the entrepreneurship summit and its event team, 2022 to 2024.' },
+  { year: '2023', kind: 'Role', title: 'Cybersecurity research intern', org: 'SecureNet Innovations', note: 'Penetration testing, vulnerability assessments and network audits, with written mitigations.' },
+  { year: '2024', kind: 'Role', title: 'Founding member, product and design', org: 'CrownCast', note: 'Creator monetisation platform. Led product and design across mobile and web.' },
+  { year: '2024', kind: 'Milestone', title: 'Incorporated Rasync Global Solutions', org: 'SYINQ', note: 'Formalised SYINQ and became Co-founder and CEO. Represented it at Bennovate 3.0.' },
+  { year: '2025', kind: 'Milestone', title: 'Launched SYINQ on iOS and Android', org: 'SYINQ', note: 'Graduated the same year. Showcased SYINQ at the UP International Trade Show.' },
+  { year: '2025', kind: 'Award', title: 'Vice Chancellor Silver Medal', org: 'Bennett University', note: 'For Innovation and Entrepreneurship, for co-founding SYINQ and taking it to market.' },
+  { year: '2025', kind: 'Award', title: 'PW School of Startups', org: 'Bennett nominee', note: 'Pitched SYINQ and completed startup, finance and design-thinking sessions.' },
+  { year: '2026', kind: 'Award', title: 'IIT Kanpur AIIDE Cohort 5', org: 'Shortlisted', note: 'SYINQ shortlisted. Talks with Transsion leadership on emerging-market scale.' },
+  { year: '2026', kind: 'Milestone', title: 'Moved my work onto agents', org: 'OpenAI, Anthropic, Google DeepMind', note: 'Agents, automation and orchestration now run my video, client builds and company operations.' },
+  { year: 'Now', kind: 'Role', title: 'Freelance product and web designer', org: 'Freekey AI, Jhunjhunwala Legal, 3Tattava and others', note: 'Brand, UI and websites, designed in Figma and shipped, alongside running SYINQ.' },
+];
+
+export const badges = [
+  { title: 'Certified Network Defender', issuer: 'EC-Council', icon: '/icons/ec-council.png' },
+  { title: 'AWS Academy Graduate', issuer: 'Cloud Foundations', icon: '/icons/aws.png', href: 'https://www.credly.com/badges/c5787e84-11ee-4456-8173-3113fb6329d9/linked_in' },
+  { title: 'AWS Cloud Quest', issuer: 'Cloud Practitioner', icon: '/icons/aws.png', href: 'https://www.credly.com/badges/45b0188b-24aa-45d6-ab35-ba87fc5cef7c/linked_in' },
+  { title: 'Career Edge', issuer: 'TCS iON, Young Professional', icon: '/icons/tcs.png' },
+  { title: 'Improving Deep Neural Networks', issuer: 'DeepLearning.AI', icon: '' },
 ];

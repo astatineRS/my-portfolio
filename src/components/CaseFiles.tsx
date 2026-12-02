@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import { cases, type CaseFile } from '@/content';
+import { Parallax, RevealText, Settle } from './motion';
 
 function Meta({ c }: { c: CaseFile }) {
   return (
@@ -81,9 +82,7 @@ export default function CaseFiles() {
   return (
     <section id="work" aria-labelledby="work-title" className="border-t border-line py-24 md:py-32">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
-        <h2 id="work-title" className="display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock">
-          Client work, filed as it shipped.
-        </h2>
+        <RevealText id="work-title" text="Client work, filed as it shipped." className="display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
         <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mist">
           Websites, apps, brands and packaging for founders and businesses. Live sites are linked; the rest come straight from my Figma files.
         </p>
@@ -93,8 +92,9 @@ export default function CaseFiles() {
           {[
             { c: freekey, shot: '/work/freekey/page.jpg', mobile: '/work/freekey/mobile.jpg', label: 'freekey.ai' },
             { c: jjl, shot: '/work/jjl/page.jpg', mobile: '/work/jjl/mobile.jpg', label: 'jhunjhunwalalegal.com' },
-          ].map(({ c, shot, mobile, label }) => (
-            <article key={c.id} aria-labelledby={`${c.id}-t`} className="stock flex flex-col p-5 sm:p-8">
+          ].map(({ c, shot, mobile, label }, i) => (
+            <Settle key={c.id} delay={i * 0.12} tilt={i ? -1.6 : 1.6}>
+            <article aria-labelledby={`${c.id}-t`} className="stock flex flex-col p-5 sm:p-8">
               <div id={`${c.id}-t`}>
                 <Header c={c} />
               </div>
@@ -105,21 +105,28 @@ export default function CaseFiles() {
                 </div>
               </div>
             </article>
+            </Settle>
           ))}
         </div>
 
         {/* 3Tattava: packaging leads, the system and storefront follow */}
-        <article aria-labelledby="tattva-t" className="stock mt-6 overflow-hidden">
+        <Settle className="mt-6">
+        <article aria-labelledby="tattva-t" className="stock overflow-hidden">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div id="tattva-t" className="p-5 sm:p-8 lg:p-10">
               <Header c={tattva} big />
             </div>
-            <div className="relative min-h-[260px] bg-[#2a1a0e]">
+            <div className="relative min-h-[260px] overflow-hidden bg-[#2a1a0e]">
               <Image src="/work/tattva/packaging.jpg" alt="Shahjeet honey shilajit stick pack, front and back panels, in amber and brown" fill sizes="(max-width: 1024px) 100vw, 700px" className="object-contain p-4 sm:p-8" />
             </div>
           </div>
           <div className="grid gap-5 border-t border-ink/10 p-5 sm:p-8 md:grid-cols-[1.1fr_0.9fr] lg:p-10">
-            <ScrollFrame src="/work/tattva/home.jpg" alt="3Tattava storefront home page: Performance Ayurveda" label="3Tattava storefront" height={520} />
+            <div className="relative">
+              <ScrollFrame src="/work/tattva/live.jpg" alt="Full 3tattava.com home page: Verified Himalayan Shilajit, product range and where to find it" label="3tattava.com" height={520} />
+              <div className="absolute -bottom-6 right-3 hidden w-[120px] sm:block">
+                <Phone src="/work/tattva/mobile.jpg" alt="3Tattava on a phone" w={520} h={1125} />
+              </div>
+            </div>
             <div className="grid gap-5">
               <figure>
                 <Image src="/work/tattva/tokens.jpg" alt="3Tattava colour tokens: espresso, gold, honey, cream and forest green" width={1200} height={750} sizes="(max-width: 768px) 100vw, 480px" className="h-auto w-full rounded-[10px] ring-1 ring-ink/10" />
@@ -132,9 +139,11 @@ export default function CaseFiles() {
             </div>
           </div>
         </article>
+        </Settle>
 
         {/* SalonMate: the flow as a row of phones, dashboard below */}
-        <article aria-labelledby="salon-t" className="stock mt-6 p-5 sm:p-8 lg:p-10">
+        <Settle className="mt-6" tilt={-1.4}>
+        <article aria-labelledby="salon-t" className="stock p-5 sm:p-8 lg:p-10">
           <div id="salon-t" className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
             <Header c={salon} big />
             <Image src="/work/salon/cover.jpg" alt="SalonMate cover: Salon Booking App UI Kit, 60 plus screens" width={1600} height={900} sizes="(max-width: 1024px) 100vw, 560px" className="h-auto w-full rounded-[10px]" />
@@ -154,12 +163,16 @@ export default function CaseFiles() {
               </li>
             ))}
           </ol>
-          <Image src="/work/salon/web.jpg" alt="SalonMate web dashboard listing nearby salons with filters for price, distance, rating and availability" width={1440} height={974} sizes="(max-width: 1280px) 100vw, 1100px" className="mt-8 h-auto w-full rounded-[10px] ring-1 ring-ink/10" />
+          <Parallax className="mt-8 rounded-[10px] ring-1 ring-ink/10" distance={24}>
+            <Image src="/work/salon/web.jpg" alt="SalonMate web dashboard listing nearby salons with filters for price, distance, rating and availability" width={1440} height={974} sizes="(max-width: 1280px) 100vw, 1100px" className="h-auto w-full" />
+          </Parallax>
         </article>
+        </Settle>
 
         {/* News and Village Angel, a pair of smaller files */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <article aria-labelledby="news-t" className="stock p-5 sm:p-8">
+          <Settle>
+          <article aria-labelledby="news-t" className="stock h-full p-5 sm:p-8">
             <div id="news-t">
               <Header c={news} />
             </div>
@@ -176,8 +189,10 @@ export default function CaseFiles() {
               </div>
             </div>
           </article>
+          </Settle>
 
-          <article aria-labelledby="village-t" className="stock flex flex-col p-5 sm:p-8">
+          <Settle delay={0.12} tilt={-1.6}>
+          <article aria-labelledby="village-t" className="stock flex h-full flex-col p-5 sm:p-8">
             <div id="village-t">
               <Header c={village} />
             </div>
@@ -186,21 +201,9 @@ export default function CaseFiles() {
               <Image src="/work/va/back.jpg" alt="Village Angel card back with magnetic strip and signature panel" width={1200} height={757} sizes="(max-width: 1024px) 90vw, 420px" className="-mt-[30%] ml-auto h-auto w-[88%] rotate-[3deg] rounded-[14px] shadow-[0_24px_40px_-20px_rgba(60,40,0,0.6)]" />
             </div>
           </article>
+          </Settle>
         </div>
 
-        {/* Marks */}
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-6">
-          {[
-            { src: '/work/marks/jjd.jpg', alt: 'JJD monogram in white script on navy', note: 'JJD monogram' },
-            { src: '/work/marks/spurly-mark.jpg', alt: 'Spurly symbol, three rounded petals in mint on navy', note: 'Spurly symbol' },
-            { src: '/work/marks/spurly-word.jpg', alt: 'Spurly wordmark in black with a blue swash', note: 'Spurly wordmark' },
-          ].map((m) => (
-            <figure key={m.src}>
-              <Image src={m.src} alt={m.alt} width={600} height={600} sizes="(max-width: 640px) 32vw, 400px" className="aspect-square h-auto w-full rounded-[14px] object-cover" />
-              <figcaption className="mt-3 text-[14px] text-mist">{m.note}</figcaption>
-            </figure>
-          ))}
-        </div>
       </div>
     </section>
   );

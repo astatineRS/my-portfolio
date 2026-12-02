@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 import { ArrowsClockwise, SealCheck } from '@phosphor-icons/react';
 import Barcode from './Barcode';
 import { contact } from '@/content';
@@ -16,6 +16,11 @@ export default function IdCard() {
   const py = useMotionValue(0);
   const rx = useSpring(useTransform(py, [-0.5, 0.5], [7, -7]), { stiffness: 140, damping: 18 });
   const ry = useSpring(useTransform(px, [-0.5, 0.5], [-9, 9]), { stiffness: 140, damping: 18 });
+
+  // The card swings on its lanyard when the page scrolls.
+  const { scrollY } = useScroll();
+  const vel = useVelocity(scrollY);
+  const swing = useSpring(useTransform(vel, [-2500, 0, 2500], reduce ? [0, 0, 0] : [7, 0, -7]), { stiffness: 60, damping: 7, mass: 0.8 });
 
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType !== 'mouse') return;
@@ -43,6 +48,7 @@ export default function IdCard() {
         transition={{ type: 'spring', stiffness: 70, damping: 11, mass: 1.1, delay: 0.15 }}
         style={{ transformOrigin: '50% -40px' }}
       >
+        <motion.div style={{ rotate: swing, transformOrigin: '50% -60px' }}>
         <motion.div
           onPointerMove={onMove}
           onPointerLeave={onLeave}
@@ -122,6 +128,7 @@ export default function IdCard() {
               </div>
             </div>
           </motion.div>
+        </motion.div>
         </motion.div>
       </motion.div>
 

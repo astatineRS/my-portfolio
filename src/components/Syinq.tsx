@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { AppleLogo, ArrowUpRight, GooglePlayLogo, SealCheck } from '@phosphor-icons/react/dist/ssr';
 import { syinq } from '@/content';
+import { Parallax, RevealText, Rise } from './motion';
 
 export default function Syinq() {
   return (
@@ -8,9 +9,7 @@ export default function Syinq() {
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 id="syinq-title" className="display text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock">
-              SYINQ verifies who you ride with.
-            </h2>
+            <RevealText id="syinq-title" text="SYINQ verifies who you ride with." className="display text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
             <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist">
               A verified commute network for students and professionals who study or work near each other, starting with shared rides. I co-founded it in 2024
               and run product, design and the company. It is live on iOS and Android.
@@ -39,6 +38,7 @@ export default function Syinq() {
         >
           {syinq.screens.map((s, i) => (
             <li key={s.src} className="w-[230px] shrink-0 sm:w-[250px]">
+              <Rise i={i}>
               <div className="overflow-hidden rounded-[30px] bg-[#0d1514] p-[7px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
                 <Image src={s.src} alt={`SYINQ app: ${s.caption}`} width={560} height={1211} sizes="250px" className="h-auto w-full rounded-[23px]" />
               </div>
@@ -46,6 +46,7 @@ export default function Syinq() {
                 <span className="data pt-[2px] text-[12px] text-lanyard">{String(i + 1).padStart(2, '0')}</span>
                 {s.caption}
               </p>
+              </Rise>
             </li>
           ))}
         </ol>
@@ -85,9 +86,9 @@ export default function Syinq() {
       </div>
 
       <figure className="mx-auto mt-20 max-w-page px-4 sm:px-6 lg:px-10">
-        <div className="overflow-hidden rounded-[14px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
+        <Parallax className="rounded-[14px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]" distance={30}>
           <Image src="/work/syinq/web.jpg" alt="The syinq.com home page: One app for every campus move, with the app shown on a phone over an illustrated campus" width={1600} height={1000} sizes="(max-width: 1280px) 100vw, 1200px" className="h-auto w-full" />
-        </div>
+        </Parallax>
         <figcaption className="mt-4 text-sm text-mist">syinq.com, the public face of the product.</figcaption>
       </figure>
     </section>

@@ -1,5 +1,6 @@
 import { EnvelopeSimple } from '@phosphor-icons/react/dist/ssr';
 import Barcode from './Barcode';
+import { RevealText, Wipe } from './motion';
 import { contact } from '@/content';
 
 export default function Contact() {
@@ -12,9 +13,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-lanyard text-ink">
       <div className="mx-auto max-w-page px-4 py-24 sm:px-6 md:py-32 lg:px-10">
-        <h2 id="contact-title" className="display max-w-[12ch] text-[clamp(3.2rem,9vw,7.5rem)] font-extrabold leading-[0.86]">
-          Building something? Tell me about it.
-        </h2>
+        <RevealText id="contact-title" text="Building something? Tell me about it." className="display max-w-[12ch] text-[clamp(3.2rem,9vw,7.5rem)] font-extrabold leading-[0.86]" />
         <a
           href={`mailto:${contact.email}`}
           className="display-wide mt-10 inline-flex items-center gap-3 break-all text-[clamp(1.4rem,3.6vw,2.6rem)] font-bold underline decoration-2 underline-offset-[0.18em] hover:decoration-4"
@@ -31,9 +30,9 @@ export default function Contact() {
             </li>
           ))}
         </ul>
-        <div className="mt-16 max-w-[520px]">
+        <Wipe className="mt-16 max-w-[520px]">
           <Barcode value="RAUNAK SHUKLA FOUNDER DESIGNER" height={64} className="w-full" />
-        </div>
+        </Wipe>
       </div>
       <footer className="border-t border-ink/15">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-4 py-6 text-[14px] sm:px-6 lg:px-10">

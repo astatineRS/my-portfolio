@@ -3,10 +3,12 @@
 import { useEffect, useState } from 'react';
 import { List, X } from '@phosphor-icons/react';
 import { contact } from '@/content';
+import { ScrollProgress } from './motion';
 
 const links = [
   { href: '#syinq', label: 'SYINQ' },
   { href: '#work', label: 'Work' },
+  { href: '#craft', label: 'Craft' },
   { href: '#agents', label: 'Agents' },
   { href: '#record', label: 'Record' },
 ];
@@ -84,6 +86,7 @@ export default function Nav() {
           </a>
         </div>
       )}
+      <ScrollProgress />
     </header>
   );
 }
