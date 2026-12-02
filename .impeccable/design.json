@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:00:32+00:00",
+  "title": "Design System: Raunak Shukla",
+  "extensions": {
+    "colorMeta": {
+      "lanyard": {
+        "role": "primary",
+        "displayName": "Lanyard Yellow",
+        "canonical": "oklch(84.1% 0.153 90)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2307",
+          "#4d3e13",
+          "#705b1f",
+          "#957a2d",
+          "#bc9a3b",
+          "#e8bf4b",
+          "#ffe968"
+        ]
+      },
+      "lanyard-bright": {
+        "role": "primary",
+        "displayName": "Lanyard Bright",
+        "canonical": "oklch(87.6% 0.139 92)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2c2307",
+          "#4c3e13",
+          "#6e5c1f",
+          "#937b2d",
+          "#b99c3b",
+          "#e4c14b",
+          "#ffec79"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Portrait Teal",
+        "canonical": "oklch(27.6% 0.018 185)",
+        "tonalRamp": [
+          "#030e0c",
+          "#1a2725",
+          "#354341",
+          "#53615f",
+          "#72817e",
+          "#93a2a0",
+          "#b8c8c5",
+          "#e2f3f0"
+        ]
+      },
+      "field-deep": {
+        "role": "neutral",
+        "displayName": "Deep Teal",
+        "canonical": "oklch(22.9% 0.015 181)",
+        "tonalRamp": [
+          "#050d0b",
+          "#1c2624",
+          "#374240",
+          "#55605e",
+          "#74807e",
+          "#95a29f",
+          "#bac7c5",
+          "#e4f2ef"
+        ]
+      },
+      "field-raise": {
+        "role": "neutral",
+        "displayName": "Raised Teal",
+        "canonical": "oklch(31.8% 0.021 187)",
+        "tonalRamp": [
+          "#020e0d",
+          "#182726",
+          "#334441",
+          "#50625f",
+          "#70827f",
+          "#90a3a0",
+          "#b6c9c6",
+          "#dff3f1"
+        ]
+      },
+      "stock": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "oklch(92.9% 0.010 141)",
+        "tonalRamp": [
+          "#090c08",
+          "#222521",
+          "#3d413c",
+          "#5b5f5a",
+          "#7a7f79",
+          "#9ba09a",
+          "#c1c6c0",
+          "#ebf0ea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(20.1% 0.011 176)",
+        "tonalRamp": [
+          "#070d0b",
+          "#1f2624",
+          "#3a423f",
+          "#57605d",
+          "#77807d",
+          "#98a19e",
+          "#bdc7c4",
+          "#e7f1ee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "oklch(39.7% 0.017 180)",
+        "tonalRamp": [
+          "#040e0b",
+          "#1b2724",
+          "#364340",
+          "#53615e",
+          "#73817d",
+          "#93a29f",
+          "#b9c8c4",
+          "#e3f3ef"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(76.8% 0.020 176)",
+        "tonalRamp": [
+          "#030e0b",
+          "#1a2724",
+          "#35433f",
+          "#52625d",
+          "#71817d",
+          "#92a39e",
+          "#b7c9c4",
+          "#e1f3ee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(228, 233, 227, 0.14)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero line only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One full-sentence claim per section."
+      },
+      "headline-file": {
+        "displayName": "Headline File",
+        "purpose": "Case-file titles on card stock; pipeline step names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Wide-cut structural subsection heads and client names."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Section intros in mist, 52-58ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lists, summaries, ledger notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono field labels on stock (Role, Status, Scope)."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Dates, indices, URLs, identifiers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-stock",
+        "value": "0 1px 0 rgba(255,255,255,0.5) inset, 0 24px 48px -28px rgba(5,12,11,0.7)",
+        "purpose": "Every card-stock surface; inset highlight is the paper edge."
+      },
+      {
+        "name": "device",
+        "value": "0 30px 60px -30px rgba(0,0,0,0.8)",
+        "purpose": "Phone bezels and browser frames."
+      },
+      {
+        "name": "showcase",
+        "value": "0 40px 80px -40px rgba(0,0,0,0.9)",
+        "purpose": "The single large screenshot on the field."
+      },
+      {
+        "name": "hairline-ring",
+        "value": "inset 0 0 0 1px var(--line)",
+        "purpose": "Ghost buttons, chips, outline cards."
+      },
+      {
+        "name": "punch",
+        "value": "inset 0 2px 3px rgba(0,0,0,0.35)",
+        "purpose": "Lanyard slot cut into an ID-style card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing: button press, pill lift, card flip."
+      },
+      {
+        "name": "press",
+        "value": "transform 0.4s ease-out; scale(0.98) on :active",
+        "purpose": "Tactile press on pill buttons."
+      },
+      {
+        "name": "card-flip",
+        "value": "rotateY 180deg, 0.8s ease-out",
+        "purpose": "ID card front/back flip."
+      },
+      {
+        "name": "card-drop",
+        "value": "spring stiffness 70, damping 11, mass 1.1, delay 0.15s",
+        "purpose": "ID card drops in on its lanyard on load."
+      },
+      {
+        "name": "card-tilt",
+        "value": "spring stiffness 140, damping 18; max 7deg X / 9deg Y, mouse only",
+        "purpose": "Pointer tilt on the ID card."
+      },
+      {
+        "name": "scroll-shot",
+        "value": "transform 9s cubic-bezier(0.45, 0, 0.25, 1)",
+        "purpose": "Long screenshot scrolls inside its frame on hover or focus."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0.01ms; springs, tilt and scroll-shot disabled",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "page-max",
+        "value": "1280px"
+      },
+      {
+        "name": "rail-max",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lanyard pill for the one primary action per region (Email me).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M32 56h192v136a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8Zm192 0-96 88-96-88\"/></svg>Email me</button>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-btn-primary{display:inline-flex;align-items:center;gap:0.6rem;border:0;border-radius:999px;background:var(--lanyard);color:var(--ink);padding:0.8rem 1.35rem;font:650 16px/1.5 \"Hanken Grotesk\",system-ui,sans-serif;cursor:pointer;transition:transform .4s cubic-bezier(0.16,1,0.3,1),background-color .3s;}.ds-btn-primary:hover{background:#f7d35f;}.ds-btn-primary:active{transform:scale(0.98);}.ds-btn-primary:focus-visible{outline:2px solid var(--lanyard);outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline-ringed pill for secondary actions on the field.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn-ghost\">See the work<svg width=\"18\" height=\"18\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M64 64l128 128M80 192h112V80\"/></svg></button></div>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-field{background:var(--field-deep);padding:24px;}.ds-btn-ghost{display:inline-flex;align-items:center;gap:0.6rem;border:0;border-radius:999px;background:transparent;color:var(--stock);padding:0.8rem 1.35rem;font:600 16px/1.5 \"Hanken Grotesk\",system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .3s,background-color .3s,transform .4s cubic-bezier(0.16,1,0.3,1);}.ds-btn-ghost:hover{background:rgba(228,233,227,0.06);box-shadow:inset 0 0 0 1px rgba(228,233,227,0.32);}.ds-btn-ghost:active{transform:scale(0.98);}.ds-btn-ghost:focus-visible{outline:2px solid var(--lanyard);outline-offset:3px;}"
+    },
+    {
+      "name": "Tool Chip",
+      "kind": "chip",
+      "refersTo": "chip-tool",
+      "description": "Non-interactive hairline pill for the tools list.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Claude</li><li class=\"ds-chip\">n8n</li><li class=\"ds-chip\">Notion</li></ul>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:24px;background:var(--field-deep);}.ds-chip{border-radius:999px;padding:8px 16px;font:500 15px/1.5 \"Hanken Grotesk\",system-ui,sans-serif;color:var(--stock);box-shadow:inset 0 0 0 1px var(--line);}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky translucent 64px bar with wordmark, mist links and the primary button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">RAUNAK<span>.</span></a><ul><li><a href=\"#\">SYINQ</a></li><li><a href=\"#\">Work</a></li><li><a href=\"#\">Agents</a></li><li><a href=\"#\">Record</a></li><li><a class=\"ds-nav-cta\" href=\"#\">Email me</a></li></ul></nav>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;background:rgba(30,43,41,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}.ds-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center;}.ds-nav a{text-decoration:none;}.ds-nav-mark{font:800 22px/1 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 75,\"opsz\" 96;letter-spacing:-0.025em;color:var(--stock);}.ds-nav-mark span{color:var(--lanyard);}.ds-nav li a{display:inline-block;border-radius:999px;padding:8px 14px;font:500 15px/1.5 \"Hanken Grotesk\",system-ui,sans-serif;color:var(--mist);transition:color .2s;}.ds-nav li a:hover{color:var(--stock);}.ds-nav li a.ds-nav-cta{margin-left:8px;padding:8px 1.35rem;background:var(--lanyard);color:var(--ink);font-weight:650;}.ds-nav a:focus-visible{outline:2px solid var(--lanyard);outline-offset:3px;}"
+    },
+    {
+      "name": "Case File",
+      "kind": "card",
+      "refersTo": "card-stock",
+      "description": "Card-stock file: client, live-site pill, condensed title, summary and mono-labelled field grid.",
+      "html": "<div class=\"ds-field\"><article class=\"ds-case\"><div class=\"ds-case-top\"><p class=\"ds-case-client\">Freekey AI</p><a class=\"ds-pill\" href=\"#\">Visit live site</a></div><h3 class=\"ds-case-title\">A landing page that explains an AI product in one scroll.</h3><p class=\"ds-case-sum\">Summary of the problem and what was made, in plain language.</p><dl class=\"ds-meta\"><div><dt>Role</dt><dd>Design and build</dd></div><div><dt>Status</dt><dd>Live</dd></div><div><dt>Scope</dt><dd>Website, UI</dd></div></dl></article></div>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-field{background:var(--field);padding:24px;}.ds-case{background:var(--stock);color:var(--ink);border-radius:14px;padding:32px;box-shadow:0 1px 0 rgba(255,255,255,0.5) inset,0 24px 48px -28px rgba(5,12,11,0.7);font-family:\"Hanken Grotesk\",system-ui,sans-serif;}.ds-case-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}.ds-case-client{margin:0;font:700 17px/1.3 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 100,\"opsz\" 96;letter-spacing:-0.025em;}.ds-pill{border-radius:999px;background:var(--ink);color:var(--stock);padding:6px 14px;font:600 13px/1.5 \"Hanken Grotesk\",system-ui,sans-serif;text-decoration:none;transition:transform .3s cubic-bezier(0.16,1,0.3,1);}.ds-pill:hover{transform:translateY(-1px);}.ds-pill:focus-visible{outline:2px solid var(--lanyard);outline-offset:3px;}.ds-case-title{margin:16px 0 0;font:800 clamp(2rem,3.6vw,3rem)/0.92 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 75,\"opsz\" 96;letter-spacing:-0.02em;}.ds-case-sum{margin:16px 0 0;max-width:56ch;font-size:16px;line-height:1.625;color:var(--ink-soft);}.ds-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin:24px 0 0;font-size:14px;}.ds-meta dt{font:400 11px/1.5 \"Spline Sans Mono\",ui-monospace,monospace;color:var(--ink-soft);}.ds-meta dd{margin:0;font-weight:600;}"
+    },
+    {
+      "name": "Outline Card",
+      "kind": "card",
+      "refersTo": "card-outline",
+      "description": "Hairline-ringed panel on the field for secondary record blocks.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-outline\"><h3>Education</h3><p class=\"ds-strong\">B.Tech, Computer Science Engineering</p><p class=\"ds-muted\">Cybersecurity specialisation</p><p class=\"ds-data\">2021 to 2025</p></div></div>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-field{background:var(--field);padding:24px;}.ds-outline{border-radius:14px;padding:32px;box-shadow:inset 0 0 0 1px var(--line);color:var(--stock);font-family:\"Hanken Grotesk\",system-ui,sans-serif;}.ds-outline h3{margin:0;font:700 24px/1.33 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 100,\"opsz\" 96;letter-spacing:-0.025em;}.ds-strong{margin:16px 0 0;font-weight:600;}.ds-muted{margin:0;font-size:15px;color:var(--mist);}.ds-data{margin:8px 0 0;font:400 13px/1.5 \"Spline Sans Mono\",ui-monospace,monospace;color:var(--mist);}"
+    },
+    {
+      "name": "Pipeline Step",
+      "kind": "custom",
+      "description": "Numbered step cell in a 1px hairline grid; lanyard mono index, condensed step name.",
+      "html": "<ol class=\"ds-pipe\"><li><span>01</span><h3>Brief</h3><p>The agent drafts; I check before the next step starts.</p></li><li><span>02</span><h3>Script</h3><p>Each step run by an agent, each checked.</p></li></ol>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-pipe{display:grid;grid-template-columns:1fr 1fr;gap:1px;list-style:none;margin:0;padding:0;background:var(--line);border-radius:14px;overflow:hidden;}.ds-pipe li{background:var(--field);padding:24px;color:var(--stock);}.ds-pipe span{font:400 13px/1.5 \"Spline Sans Mono\",ui-monospace,monospace;color:var(--lanyard);}.ds-pipe h3{margin:20px 0 0;font:800 34px/1 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 75,\"opsz\" 96;letter-spacing:-0.02em;}.ds-pipe p{margin:16px 0 0;font:400 15px/1.625 \"Hanken Grotesk\",system-ui,sans-serif;color:var(--mist);}"
+    },
+    {
+      "name": "Contact Sheet",
+      "kind": "custom",
+      "refersTo": "contact-sheet",
+      "description": "The one lanyard flood: closing contact headline and underlined email on yellow.",
+      "html": "<section class=\"ds-contact\"><h2>Building something? Tell me about it.</h2><a href=\"#\">rsworks.in@gmail.com</a></section>",
+      "css": ":host{--field:#1e2b29;--field-deep:#151f1d;--stock:#e4e9e3;--ink:#111816;--ink-soft:#3d4a47;--lanyard:#f2c53d;--mist:#a7b8b3;--line:rgba(228,233,227,0.14);}.ds-contact{background:var(--lanyard);color:var(--ink);padding:48px 32px;}.ds-contact h2{margin:0;max-width:12ch;font:800 clamp(2.4rem,7vw,4.5rem)/0.86 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 75,\"opsz\" 96;letter-spacing:-0.02em;}.ds-contact a{display:inline-block;margin-top:24px;color:var(--ink);font:700 clamp(1.2rem,3vw,2rem)/1.2 \"Bricolage Grotesque\",system-ui,sans-serif;font-variation-settings:\"wdth\" 100,\"opsz\" 96;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.18em;}.ds-contact a:hover{text-decoration-thickness:4px;}.ds-contact a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Issued Credential",
+    "overview": "The site is a credential file laid on the teal of the portrait backdrop. Every claim reads as something issued: a holder, a role, a status, a scope, a date. The field is a dark, cool teal; work is printed on pale card stock and set down on it; one lanyard yellow marks what is verified and what to do next. The ID card in the hero is the literal object, and the rest of the page reuses its grammar at page scale: case files are stock cards with mono field labels, the record is a dated ledger, the contact section is the yellow strap itself.\n\nDensity is generous between sections (96 to 128px of field) and tight inside a file, where labels, values and evidence sit close like printed fields on a card. Type does the heavy lifting: very large condensed display headlines at tight leading, a calm grotesk for reading, and monospace only where the content really is data.\n\nThe world refuses the founder-portfolio default of icon cards and claim paragraphs. Evidence (screenshots, phones, packaging, marks) carries the argument; prose is short and plain.",
+    "keyCharacteristics": [
+      "Dark teal field with pale card-stock surfaces laid on it; one committed dark scheme.",
+      "Lanyard yellow is the single accent, rare on the field and flooded only for the closing contact sheet.",
+      "Condensed variable display face at extreme scale and tight leading; mono reserved for real data.",
+      "Barcodes, MRZ lines and the punched lanyard slot appear as structure, never as scatter decoration.",
+      "Soft, deep drop shadows under objects that sit on the field; hairline inset rings for everything that does not."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Lanyard yellow means \"verified\" or \"act here.\" It never colors body text, headings, borders or decoration on the field. The only place it covers area is the closing contact sheet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper On Teal Rule",
+        "body": "Light surfaces are always card stock with ink text; the field never gets a light gray or white panel of any other value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real Data Rule",
+        "body": "Monospace is only for content that is genuinely data: dates, indices, identifiers, addresses, MRZ lines. Never for headings, buttons or prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Condensed (`wdth` 75) for claims and names; normal width (`wdth` 100) for structural titles. Do not mix widths within one heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Resting Object Rule",
+        "body": "Shadows are long, soft and offset downward with negative spread. No hard offset shadows, no glows, no colored shadows on the field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set new surfaces as card stock (14px, Card stock shadow) on the teal field, with ink text.",
+      "**Do** label facts with mono field labels (11px, `ink-soft` on stock) above semibold values, the way the ID card prints Role and Status.",
+      "**Do** write section headlines as one full-sentence claim in the condensed display cut at 0.86 to 0.92 leading.",
+      "**Do** keep lanyard yellow to the primary action, verified seals, sequence numerals and the closing contact sheet.",
+      "**Do** use barcodes, MRZ lines and the punched slot only as structure on a credential object, generated from real values.",
+      "**Do** honor `prefers-reduced-motion`: drop springs, tilts, flips and the screenshot scroll."
+    ],
+    "donts": [
+      "**Don't** use lanyard yellow for headings, body text, borders or decorative fills on the field.",
+      "**Don't** use monospace for headings, buttons or prose.",
+      "**Don't** introduce a second accent hue or a light page background; the scheme is one committed dark teal.",
+      "**Don't** use hard offset shadows, glows or colored shadows; depth is long, soft and downward.",
+      "**Don't** add issuer stamps, barcodes or MRZ strips as scattered ornament; the world reads as costume once they stop being structural.",
+      "**Don't** replace evidence with icon cards or claim paragraphs."
+    ]
+  }
+}

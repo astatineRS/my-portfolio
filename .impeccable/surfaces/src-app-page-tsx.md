@@ -11,7 +11,7 @@ Grounded directions considered (by resonance): 1 metro line diagram career route
 
 ## Direction contract
 THESIS: The portfolio is a verified credential file. Trust is Raunak's subject (SYINQ verifies people), so every claim on the page is issued like a credential: who issued it, when, what scope. Refuses the founder-portfolio default of icon cards and claim paragraphs.
-OWN-WORLD: deep portrait-teal field, cool card stock, ink black, lanyard yellow as the only accent for verified marks and the primary action. Condensed Archivo caps like printed ID text, Hanken Grotesk for reading, Spline Sans Mono only for real data lines (dates, IDs, machine-readable strip). Barcode and MRZ strips as structure, punched lanyard slot, issuer stamps.
+OWN-WORLD: deep portrait-teal field, cool card stock, ink black, lanyard yellow as the only accent for verified marks and the primary action. Condensed Bricolage Grotesque caps like printed ID text, Hanken Grotesk for reading, Spline Sans Mono only for real data lines (dates, IDs, machine-readable strip). Barcode and MRZ strips as structure, punched lanyard slot, issuer stamps.
 STORY: see the ID card with the real portrait, then SYINQ as the main credential, then client and design work as issued case files, then the agentic workflow, then contact.
 SIGNATURE: hero ID card that tilts with pointer and flips to show the back (machine-readable strip and contact).
 REACH: case files reuse the card grammar at page scale; nav is a lanyard strip.

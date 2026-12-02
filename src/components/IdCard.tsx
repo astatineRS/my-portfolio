@@ -74,29 +74,29 @@ export default function IdCard() {
               </div>
               <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-ink">
                 <div>
-                  <dt className="data text-[9.5px] text-ink-soft">Role</dt>
+                  <dt className="data text-[11px] text-ink-soft">Role</dt>
                   <dd className="text-[13px] font-semibold leading-tight">Co-founder and CEO, SYINQ</dd>
                 </div>
                 <div>
-                  <dt className="data text-[9.5px] text-ink-soft">Practice</dt>
+                  <dt className="data text-[11px] text-ink-soft">Practice</dt>
                   <dd className="text-[13px] font-semibold leading-tight">Product, UI and web design</dd>
                 </div>
                 <div>
-                  <dt className="data text-[9.5px] text-ink-soft">Works with</dt>
+                  <dt className="data text-[11px] text-ink-soft">Works with</dt>
                   <dd className="text-[13px] font-semibold leading-tight">AI agents and automation</dd>
                 </div>
                 <div className="flex items-end justify-between gap-2">
                   <div>
-                    <dt className="data text-[9.5px] text-ink-soft">Status</dt>
+                    <dt className="data text-[11px] text-ink-soft">Status</dt>
                     <dd className="flex items-center gap-1 text-[13px] font-semibold leading-tight">
-                      <SealCheck size={16} weight="fill" className="text-[#b98a06]" aria-hidden="true" /> Shipping
+                      <SealCheck size={16} weight="fill" className="text-[#7d5c00]" aria-hidden="true" /> Shipping
                     </dd>
                   </div>
                 </div>
               </dl>
               <div className="mt-4 border-t border-ink/15 pt-2.5">
                 {mrz.map((line) => (
-                  <p key={line} aria-hidden="true" className="data overflow-hidden whitespace-nowrap text-[10.5px] leading-[1.45] tracking-[0.08em] text-ink/80">
+                  <p key={line} aria-hidden="true" className="data overflow-hidden whitespace-nowrap text-[11px] leading-[1.45] tracking-[0.06em] text-ink/80">
                     {line}
                   </p>
                 ))}
