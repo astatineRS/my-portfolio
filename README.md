@@ -1,37 +1,25 @@
-# Raunak Shukla — Founder Portfolio
+# Raunak Shukla, portfolio
 
-A founder-first portfolio for Raunak Shukla, Co-Founder and CEO of SYINQ. The site presents his work across product strategy, trust systems, campus mobility, AI-enabled execution, fundraising and company operations.
+Founder of SYINQ, product and web designer, works through AI agents.
+Live: https://raunakshukla.netlify.app
 
-## Core narrative
+## Structure
 
-- Product, trust systems and AI-enabled execution
-- SYINQ: India's verified campus commute network
-- Systems over screens and field reality first
-- Founder milestones, recognition and technical foundations through July 2026
+- `src/content.ts` holds every fact on the page. Edit copy there.
+- `src/components/` one file per section: Hero (with the flippable ID card), Syinq, CaseFiles, Agents, Record, Contact.
+- `public/work/` case-study images, exported from the Figma files and live sites.
+- `PRODUCT.md` product truth for design work; `.impeccable/` design direction notes.
 
 ## Stack
 
-- Next.js 14
-- React and TypeScript
-- Tailwind CSS
-- Framer Motion
-- Vercel/Netlify-compatible deployment
+Next.js 14, Tailwind CSS 3, Framer Motion, Phosphor icons. Fonts: Bricolage Grotesque, Hanken Grotesk, Spline Sans Mono via `next/font`.
 
-## Local development
+## Develop
 
 ```bash
 npm install
 npm run dev
+npm run lint && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Validation
-
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-```
-
-The downloadable founder resume is stored at `public/resume.pdf`. Portfolio metadata uses `https://raunakshukla.netlify.app` as the canonical production URL.
+Deployed on Netlify from `main`.

@@ -1,45 +1,26 @@
-import Navbar from '@/components/Navbar';
+import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Startups from '@/components/Startups';
-import Skills from '@/components/Skills';
-import Achievements from '@/components/Achievements';
-import Projects from '@/components/Projects';
-import Hobbies from '@/components/Hobbies';
+import Syinq from '@/components/Syinq';
+import CaseFiles from '@/components/CaseFiles';
+import Agents from '@/components/Agents';
+import Record from '@/components/Record';
 import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <a href="#syinq" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lanyard focus:px-4 focus:py-2 focus:text-ink">
+        Skip to content
+      </a>
+      <Nav />
       <main>
-        <section id="hero" aria-label="Introduction">
-          <Hero />
-        </section>
-        <section id="about">
-          <About />
-        </section>
-        <section id="startups" className="section-alt">
-          <Startups />
-        </section>
-        <section id="capabilities">
-          <Skills />
-        </section>
-        <section id="milestones" className="section-alt">
-          <Achievements />
-        </section>
-        <section id="foundation">
-          <Projects />
-        </section>
-        <section id="interests" className="section-alt">
-          <Hobbies />
-        </section>
-        <section id="contact">
-          <Contact />
-        </section>
+        <Hero />
+        <Syinq />
+        <CaseFiles />
+        <Agents />
+        <Record />
+        <Contact />
       </main>
-      <Footer />
     </>
   );
 }

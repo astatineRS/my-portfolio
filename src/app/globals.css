@@ -2,189 +2,196 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  One committed scheme: the portfolio sits on the teal of the portrait backdrop.
+  Case files are card stock laid on that field. Yellow is reserved for verified
+  marks and the primary action.
+*/
 :root {
-  --primary-color: #3b82f6;
-  --secondary-color: #4f46e5;
-  --background: #ffffff;
-  --foreground: #111827;
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-tertiary: #6b7280;
-  --card-bg: #ffffff;
-  --card-border: #e5e7eb;
-  --input-bg: #ffffff;
-  --input-border: #d1d5db;
-  --input-text: #111827;
-  --section-bg-alt: #f8fafc;
+  --field: #1e2b29;
+  --field-deep: #151f1d;
+  --field-raise: #263634;
+  --stock: #e4e9e3;
+  --stock-dim: #cfd6cf;
+  --ink: #111816;
+  --ink-soft: #3d4a47;
+  --lanyard: #f2c53d;
+  --mist: #a7b8b3;
+  --line: rgba(228, 233, 227, 0.14);
+  color-scheme: dark;
 }
 
-.dark {
-  --background: #0a0a0a;
-  --foreground: #f3f4f6;
-  --text-primary: #f3f4f6;
-  --text-secondary: #d1d5db;
-  --text-tertiary: #9ca3af;
-  --card-bg: #1f2937;
-  --card-border: #374151;
-  --input-bg: #1f2937;
-  --input-border: #4b5563;
-  --input-text: #f3f4f6;
-  --section-bg-alt: #111827;
+@layer base {
+  html {
+    background: var(--field-deep);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--field);
+    color: var(--stock);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--lanyard);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lanyard);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html {
+    scrollbar-color: var(--field-raise) var(--field-deep);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--field-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--field-raise);
+    border-radius: 10px;
+    border: 2px solid var(--field-deep);
+  }
 }
 
 @layer components {
-  .section-container {
-    @apply max-w-7xl mx-auto px-4 py-20 sm:py-24 sm:px-6 lg:px-8;
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-variation-settings: 'wdth' 75, 'opsz' 96;
+    letter-spacing: -0.02em;
   }
 
-  .card {
-    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-card border border-gray-100 dark:border-gray-700 p-6 transition-shadow duration-300;
+  .display-wide {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-variation-settings: 'wdth' 100, 'opsz' 96;
+    letter-spacing: -0.025em;
   }
 
-  .card:hover {
-    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  .data {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  .paragraph {
-    @apply text-gray-600 dark:text-gray-300 leading-relaxed;
-  }
-
-  .heading-xl {
-    @apply text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight;
-  }
-
-  .heading-lg {
-    @apply text-3xl font-bold text-gray-900 dark:text-white tracking-tight;
-  }
-
-  .heading-md {
-    @apply text-xl font-bold text-gray-900 dark:text-white;
-  }
-
-  .nav-link {
-    @apply text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200;
-  }
-
-  .social-icon {
-    @apply p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/30 dark:hover:text-blue-400 transition-colors;
-  }
-
-  .hover-lift {
-    @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-card-hover;
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, #2563eb, #4f46e5);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+  /* Card stock surface used for every case file. */
+  .stock {
+    background: var(--stock);
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 24px 48px -28px rgba(5, 12, 11, 0.7);
   }
 
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium transition-all duration-200 shadow-sm hover:shadow-md;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    background: var(--lanyard);
+    color: var(--ink);
+    padding: 0.8rem 1.35rem;
+    font-weight: 650;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
   }
 
-  .btn-secondary {
-    @apply bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 px-5 py-2.5 rounded-xl font-medium transition-all duration-200;
+  .btn-primary:hover {
+    background: #f7d35f;
   }
 
-  /* Wireframe / design decoration styling */
-  .wireframe-box {
-    @apply bg-white dark:bg-gray-800 border border-dashed border-gray-200 dark:border-gray-600 rounded-xl shadow-sm;
+  .btn-primary:active {
+    transform: scale(0.98);
   }
 
-  /* Badge styles */
-  .badge-live {
-    @apply inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full;
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    color: var(--stock);
+    padding: 0.8rem 1.35rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 0.3s, background-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .badge-raising {
-    @apply inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-full;
+  .btn-ghost:hover {
+    background: rgba(228, 233, 227, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(228, 233, 227, 0.32);
   }
 
-  .badge-role {
-    @apply inline-flex items-center bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold px-3 py-1 rounded-full;
+  .btn-ghost:active {
+    transform: scale(0.98);
   }
 
-  /* App Store button */
-  .app-store-btn {
-    @apply inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md;
+  /* Punched hole at the top of a card, the way a lanyard clip sits. */
+  .punch {
+    width: 56px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--field);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
   }
 
-  /* Section alternate background */
-  .section-alt {
-    background-color: var(--section-bg-alt);
+  /* Long screenshots scroll inside their frame on hover or keyboard focus. */
+  .scroll-shot {
+    transition: transform 9s cubic-bezier(0.45, 0, 0.25, 1);
+    transform: translateY(0);
   }
 
-  /* Responsive text utilities */
-  .responsive-text-lg {
-    @apply text-base sm:text-lg md:text-xl;
+  .scroll-frame:hover .scroll-shot,
+  .scroll-frame:focus-visible .scroll-shot {
+    transform: translateY(calc(-100% + var(--frame-h, 420px)));
   }
 
-  .responsive-text-md {
-    @apply text-sm sm:text-base md:text-lg;
-  }
-}
-
-/* Body defaults */
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-section[id] {
-  scroll-margin-top: 4.5rem;
-}
-
-:focus-visible {
-  outline: 3px solid rgba(79, 70, 229, 0.55);
-  outline-offset: 3px;
-}
-
-/* Custom cursor */
-body {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' stroke='%233b82f6' stroke-width='1.5' fill='none'/></svg>") 8 8, auto;
-}
-
-a, button, [role="button"] {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' stroke='%233b82f6' stroke-width='1.5' fill='%233b82f640'/></svg>") 8 8, pointer;
-}
-
-/* Mobile responsiveness improvements */
-@media (max-width: 640px) {
-  .section-container {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+  .rail {
+    scrollbar-width: thin;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
   }
 
-  .card {
-    padding: 1.25rem;
-  }
-
-  .heading-xl {
-    font-size: 2rem;
-    line-height: 1.2;
+  .rail > * {
+    scroll-snap-align: start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-frame:hover .scroll-shot,
+  .scroll-frame:focus-visible .scroll-shot {
+    transform: none;
   }
 }
