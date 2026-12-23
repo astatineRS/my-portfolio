@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Briefcase, Certificate, Flag, GraduationCap, Medal } from '@phosphor-icons/react';
+import { ArrowUpRight, Briefcase, Certificate, Flag, Medal } from '@phosphor-icons/react';
 import { badges, timeline, type RecordKind } from '@/content';
 import { RevealText, Rise } from './motion';
 
@@ -12,7 +12,6 @@ const kindIcon: Record<RecordKind, React.ReactNode> = {
   Role: <Briefcase size={16} weight="bold" />,
   Milestone: <Flag size={16} weight="bold" />,
   Award: <Medal size={16} weight="bold" />,
-  Education: <GraduationCap size={16} weight="bold" />,
 };
 
 function Entry({ i, onActive, active }: { i: number; onActive: (i: number) => void; active: boolean }) {
@@ -71,7 +70,7 @@ export default function Record() {
           {/* Sticky year counter */}
           <div className="lg:sticky lg:top-24 lg:h-[calc(100dvh-8rem)] lg:self-start">
             <RevealText id="record-title" text="The record." className="display text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
-            <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-mist">Five years, from campus design to a live company, in order.</p>
+            <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-mist">The milestones that matter, in order.</p>
             <div className="mt-10 hidden lg:block" aria-hidden="true">
               <div className="relative h-[clamp(7rem,13vw,11rem)] overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -87,11 +86,11 @@ export default function Record() {
                   </motion.p>
                 </AnimatePresence>
               </div>
-              <dl className="mt-8 grid max-w-[400px] grid-cols-4 gap-3">
-                {(['Role', 'Milestone', 'Award', 'Education'] as RecordKind[]).map((k) => (
+              <dl className="mt-8 grid max-w-[400px] grid-cols-3 gap-3">
+                {(['Role', 'Milestone', 'Award'] as RecordKind[]).map((k) => (
                   <div key={k} className="rounded-[12px] p-3 shadow-[inset_0_0_0_1px_var(--line)]">
                     <dd className="display text-[30px] font-extrabold leading-none text-stock">{kindCounts[k] || 0}</dd>
-                    <dt className="data mt-1 text-[11px] text-mist">{{ Role: 'Roles', Milestone: 'Milestones', Award: 'Awards', Education: 'Degree' }[k]}</dt>
+                    <dt className="data mt-1 text-[11px] text-mist">{{ Role: 'Roles', Milestone: 'Milestones', Award: 'Awards' }[k]}</dt>
                   </div>
                 ))}
               </dl>

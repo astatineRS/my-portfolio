@@ -5,11 +5,11 @@ import { useLoop } from './useLoop';
 
 // Affinity mapping, re-enacted with the kind of things commuters told us at SYINQ.
 const notes = [
-  { t: 'A cab to campus costs more than my lunch', g: 0 },
+  { t: 'A cab to work costs more than my lunch', g: 0 },
   { t: 'I would split if I knew who was going', g: 0 },
   { t: 'Autos overcharge after dark', g: 0 },
   { t: 'My parents want to know who I ride with', g: 1 },
-  { t: 'Only with someone from my college', g: 1 },
+  { t: 'Only with people from a place I know', g: 1 },
   { t: 'I need to see a real profile first', g: 1 },
   { t: 'Classes end at different times', g: 2 },
   { t: 'I leave at 8:30 every single day', g: 2 },

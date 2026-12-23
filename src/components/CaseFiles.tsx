@@ -1,84 +1,10 @@
 import Image from 'next/image';
-import { ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
-import { cases, type CaseFile } from '@/content';
+import { cases } from '@/content';
+import { Header, Phone, ScrollFrame } from './filed';
 import { Parallax, RevealText, Settle } from './motion';
 
-function Meta({ c }: { c: CaseFile }) {
-  return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] sm:grid-cols-3">
-      <div>
-        <dt className="data text-[11px] text-ink-soft">Role</dt>
-        <dd className="font-semibold">{c.role}</dd>
-      </div>
-      <div>
-        <dt className="data text-[11px] text-ink-soft">Status</dt>
-        <dd className="font-semibold">{c.status}</dd>
-      </div>
-      <div className="col-span-2 sm:col-span-1">
-        <dt className="data text-[11px] text-ink-soft">Scope</dt>
-        <dd className="font-semibold">{c.scope.join(', ')}</dd>
-      </div>
-    </dl>
-  );
-}
-
-function Header({ c, big = false }: { c: CaseFile; big?: boolean }) {
-  return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="display-wide text-[17px] font-bold">{c.client}</p>
-        {c.href && (
-          <a
-            href={c.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-semibold text-stock transition-transform duration-300 ease-out hover:-translate-y-px"
-          >
-            Visit live site <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        )}
-      </div>
-      <h3 className={`display mt-4 font-extrabold leading-[0.92] ${big ? 'text-[clamp(2.4rem,5vw,4.2rem)]' : 'text-[clamp(2rem,3.6vw,3rem)]'}`}>{c.title}</h3>
-      <p className="mt-4 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">{c.summary}</p>
-      <div className="mt-6">
-        <Meta c={c} />
-      </div>
-    </div>
-  );
-}
-
-/* A long page screenshot inside a browser frame. Hover or focus scrolls it. */
-function ScrollFrame({ src, alt, height = 440, label }: { src: string; alt: string; height?: number; label: string }) {
-  return (
-    <div
-      className="scroll-frame group overflow-hidden rounded-[12px] bg-ink shadow-[0_30px_60px_-34px_rgba(10,20,18,0.8)]"
-      tabIndex={0}
-      aria-label={`${label}. Hover or focus to scroll the full page.`}
-      style={{ ['--frame-h' as string]: `${height}px` }}
-    >
-      <div className="flex h-8 items-center gap-1.5 px-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-stock/25" />
-        <span className="h-2.5 w-2.5 rounded-full bg-stock/25" />
-        <span className="h-2.5 w-2.5 rounded-full bg-stock/25" />
-        <span className="data ml-3 truncate text-[11px] text-stock/60">{label}</span>
-      </div>
-      <div className="relative overflow-hidden" style={{ height }}>
-        <Image src={src} alt={alt} width={1100} height={6400} sizes="(max-width: 1024px) 100vw, 640px" className="scroll-shot h-auto w-full" />
-      </div>
-    </div>
-  );
-}
-
-function Phone({ src, alt, w = 520, h = 1125 }: { src: string; alt: string; w?: number; h?: number }) {
-  return (
-    <div className="overflow-hidden rounded-[26px] bg-ink p-[6px] shadow-[0_30px_50px_-30px_rgba(10,20,18,0.9)]">
-      <Image src={src} alt={alt} width={w} height={h} sizes="220px" className="h-auto w-full rounded-[20px]" />
-    </div>
-  );
-}
-
 export default function CaseFiles() {
-  const { freekey, jjl, tattva, salon, news, village } = cases;
+  const { jjl, tattva, salon, news, village } = cases;
   return (
     <section id="work" aria-labelledby="work-title" className="border-t border-line py-24 md:py-32">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
@@ -87,27 +13,19 @@ export default function CaseFiles() {
           Websites, apps, brands and packaging for founders and businesses. Live sites are linked; the rest come straight from my Figma files.
         </p>
 
-        {/* Two live websites, side by side */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          {[
-            { c: freekey, shot: '/work/freekey/page.jpg', mobile: '/work/freekey/mobile.jpg', label: 'freekey.ai' },
-            { c: jjl, shot: '/work/jjl/page.jpg', mobile: '/work/jjl/mobile.jpg', label: 'jhunjhunwalalegal.com' },
-          ].map(({ c, shot, mobile, label }, i) => (
-            <Settle key={c.id} delay={i * 0.12} tilt={i ? -1.6 : 1.6}>
-            <article aria-labelledby={`${c.id}-t`} className="stock flex flex-col p-5 sm:p-8">
-              <div id={`${c.id}-t`}>
-                <Header c={c} />
+        <Settle className="mt-16">
+          <article aria-labelledby="jjl-t" className="stock grid gap-10 p-5 sm:p-8 lg:grid-cols-2 lg:items-center lg:p-10">
+            <div id="jjl-t">
+              <Header c={jjl} big />
+            </div>
+            <div className="relative">
+              <ScrollFrame src="/work/jjl/page.jpg" alt="Full Jhunjhunwala Legal home page" label="jhunjhunwalalegal.com" />
+              <div className="absolute -bottom-6 right-3 hidden w-[120px] sm:block">
+                <Phone src="/work/jjl/mobile.jpg" alt="Jhunjhunwala Legal on a phone" w={520} h={1125} />
               </div>
-              <div className="relative mt-8">
-                <ScrollFrame src={shot} alt={`Full ${c.client} home page`} label={label} />
-                <div className="absolute -bottom-6 right-3 hidden w-[120px] sm:block lg:w-[132px]">
-                  <Phone src={mobile} alt={`${c.client} on a phone`} w={520} h={1125} />
-                </div>
-              </div>
-            </article>
-            </Settle>
-          ))}
-        </div>
+            </div>
+          </article>
+        </Settle>
 
         {/* 3Tattava: packaging leads, the system and storefront follow */}
         <Settle className="mt-6">

@@ -2,7 +2,10 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import ToolStrip from '@/components/ToolStrip';
 import Syinq from '@/components/Syinq';
+import Freekey from '@/components/Freekey';
+import Services from '@/components/Services';
 import CaseFiles from '@/components/CaseFiles';
+import Social from '@/components/Social';
 import Agents from '@/components/Agents';
 import Craft from '@/components/Craft';
 import Record from '@/components/Record';
@@ -17,9 +20,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <ToolStrip />
         <Syinq />
+        <Freekey />
+        <Services />
         <CaseFiles />
+        <Social />
+        <ToolStrip />
         <Craft />
         <Agents />
         <Record />

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useLoop } from './useLoop';
 
-const steps = ['Open app', 'Verify campus', 'Plan commute', 'Get matched', 'Ride', 'Rate'];
+const steps = ['Open app', 'Verify email', 'Plan commute', 'Get matched', 'Ride', 'Rate'];
 
 /* A user flow drawn node by node, the way I map a journey before any UI. */
 export default function Flow() {

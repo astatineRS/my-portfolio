@@ -6,15 +6,15 @@ web
 
 ## Users
 - Founders, early-stage investors, accelerator and grant reviewers evaluating Raunak as the founder of SYINQ.
-- Prospective clients (founders, small businesses, law firms, D2C brands) deciding whether to hire Raunak for product design, UI/UX and websites.
+- Prospective clients (founders, startups, brand owners), often arriving from an Instagram or Threads DM, deciding whether to hire Raunak and his team for product design, websites, AI automation and social media.
 - Collaborators and hiring managers scanning for proof of product, design and AI-automation skill.
 Most arrive from LinkedIn, the resume PDF, or a direct link, often on a phone, and give the page under a minute before deciding to look deeper.
 
 ## Product Purpose
-A personal portfolio for Raunak Shukla (Noida, India). It must prove three things with real work, not claims: he founded and shipped SYINQ, he designs real products and websites for clients, and he builds agentic AI workflows. Success = a visitor opens a case study or emails rsworks.in@gmail.com.
+A personal portfolio for Raunak Shukla (Noida, India). It must prove three things with real work, not claims: he founded and shipped SYINQ, he designs real products and websites for clients, and he builds agentic AI workflows. Success = a visitor books a 45-minute intro call or emails rsworks.in@gmail.com. SYINQ serves campuses and workplaces; never frame it as campus only.
 
 ## Positioning
-Founder who designs and ships. One person who took a trust-heavy mobility product from research to a live iOS/Android app, also designs and builds client websites, and runs his work through AI agents and automation.
+Product partner with a small team. A founder who took a trust-heavy mobility product from research to a live iOS/Android app, also designs and builds client websites, and runs his work through AI agents and automation.
 
 ## Operating Context
 Hosted on Netlify (raunakshukla.netlify.app), deployed from GitHub `astatineRS/my-portfolio` main. Next.js 14, Tailwind 3, framer-motion.

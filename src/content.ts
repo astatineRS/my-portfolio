@@ -6,17 +6,46 @@ export const contact = {
   linkedin: 'https://linkedin.com/in/raunak-shukla',
   github: 'https://github.com/astatineRS',
   behance: 'https://behance.net/raunakshukla2',
-  resume: '/resume.pdf',
+  booking: 'https://calendar.app.google/m8GfMmMRQiKffVWy7',
 };
+
+export const hero = {
+  headline: 'From sketch to store — product design plus AI automation, built and shipped.',
+  sub: 'Founder of SYINQ (live on iOS & Android). My team and I help startups and brands ship product design, websites and AI automations — designed in Figma, built and shipped, nothing goes live without my sign-off.',
+  status: 'Available for client projects · Replies within 24 hours',
+  practice: 'Product design · Web development · AI automation · Social media',
+};
+
+export const services = {
+  intro: 'I design products and automate the work behind them.',
+  menu: ['UI/UX', 'Product design', 'Graphic design', 'Website development', 'Frontend', 'AI automations', 'Social media management', 'Pitch & demo decks', 'Demo videos'],
+  heading: 'Your product partner for design, development, and the agents that run it.',
+  lead: 'One team for product, brand, content and automation — you don’t hire four freelancers and manage the gaps. I lead, my team delivers, nothing ships without my sign-off.',
+  packages: [
+    { name: 'Product Design Pod', detail: 'UI/UX and product design for apps and dashboards: product discussions, wireframes to final UI, design system, developer handoff.', price: 'From ₹1.5L/month' },
+    { name: 'Brand + Website + Automation System', detail: 'Identity, website development, and the AI workflows behind your content and leads.', price: 'From ₹2L/month' },
+    { name: 'Social Media Direction', detail: 'Content system, post design, reel scripts and comment/DM automation for your page. You create, we direct.', price: 'From ₹75k/month' },
+    { name: 'Launch Sprint', detail: 'Landing page, demo deck, demo video and automation setup for a launch.', price: 'From ₹75k, 2–3 weeks' },
+  ],
+  promise: 'Every engagement: weekly demos, async updates, you approve before anything ships.',
+  brief: 'Send your project, timeline and budget range. Replies within 24 hours.',
+};
+
+export const briefMailto = `mailto:${contact.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent('Project:\nTimeline:\nBudget range:\n')}`;
 
 export const syinq = {
   site: 'https://syinq.com',
   appStore: 'https://apps.apple.com/in/app/syinq/id6755780778',
   playStore: 'https://play.google.com/store/apps/details?id=com.rasync.sync',
+  positioning: 'SYINQ is built for campuses and workplaces — students and professionals who study or work near each other, travelling with verified people.',
+  sketchStory: 'It started as rough sketches on notebook pages and went through 8 to 10 iterations before the current main UI.',
+  sketches: [
+    { sketch: '/work/syinq/sketch/find.webp', sw: 600, sh: 827, app: '/work/syinq/app/find.webp', ah: 1212, label: 'Find a pool' },
+    { sketch: '/work/syinq/sketch/offer.webp', sw: 416, sh: 630, app: '/work/syinq/app/offer.webp', ah: 1212, label: 'Offer a pool' },
+    { sketch: '/work/syinq/sketch/nomatch.webp', sw: 339, sh: 412, app: '/work/syinq/app/nomatch.webp', ah: 1042, label: 'No rides yet' },
+  ],
   screens: [
     { src: '/work/syinq/01_plan.jpg', caption: 'Plan a regular commute once' },
-    { src: '/work/syinq/02_verify.jpg', caption: 'Verify with a campus email' },
-    { src: '/work/syinq/03_role.jpg', caption: 'Choose to drive or ride' },
     { src: '/work/syinq/04_matching.jpg', caption: 'Matching starts before you search' },
     { src: '/work/syinq/05_profile.jpg', caption: 'A profile people can trust' },
     { src: '/work/syinq/06_vehicle.jpg', caption: 'Hosts add a verified vehicle' },
@@ -24,8 +53,8 @@ export const syinq = {
     { src: '/work/syinq/08_upi.jpg', caption: 'Payouts straight to UPI' },
   ],
   trust: [
-    'University verification',
-    'Driver and vehicle verification',
+    'Campus or work email verification',
+    'Host and vehicle verification',
     'OTP-based Proof-of-Pool',
     'SOS and live tracking',
     'Ratings and ride accountability',
@@ -35,7 +64,7 @@ export const syinq = {
     'Product strategy and UX',
     'Leading a lean team across engineering, design and marketing',
     'Fundraising, grants and accelerators',
-    'University outreach and partnerships',
+    'Campus and workplace outreach and partnerships',
     'Compliance, legal and company operations',
   ],
 };
@@ -55,7 +84,7 @@ export const cases: Record<string, CaseFile> = {
   freekey: {
     id: 'freekey',
     client: 'Freekey AI',
-    title: 'An AI learning platform that sells to teachers, not just students',
+    title: 'The Freekey website, designed and built',
     summary:
       'Marketing site for Freekey, whose Teachers’ Co-Pilot builds lessons and tests while AI Mentor guides each student. Designed in Figma, then built and shipped.',
     role: 'Design and build',
@@ -65,8 +94,8 @@ export const cases: Record<string, CaseFile> = {
   },
   jjl: {
     id: 'jjl',
-    client: 'Jhunjhunwala Legal',
-    title: 'A law firm site that respects Bar Council rules',
+    client: 'Business law practice',
+    title: 'Jhunjhunwala Legal, online within Bar Council rules',
     summary:
       'Website for a business law practice. Visitors confirm the Bar Council disclaimer first, then move through expertise, people and careers in a calm, serif-led layout.',
     role: 'Design and build',
@@ -76,8 +105,8 @@ export const cases: Record<string, CaseFile> = {
   },
   tattva: {
     id: 'tattva',
-    client: '3Tattava',
-    title: 'Performance Ayurveda, from stick pack to storefront',
+    client: 'Performance Ayurveda',
+    title: '3Tattava, from stick pack to storefront',
     summary:
       'Brand work for an Ayurveda supplement company: a full design system, the storefront pages, and packaging for Shahjeet honey shilajit sticks.',
     role: 'Brand, packaging and web design',
@@ -113,6 +142,53 @@ export const cases: Record<string, CaseFile> = {
     scope: ['Logo', 'Card front and back'],
     status: 'Designed',
   },
+};
+
+export const freekeyCluster = {
+  title: 'Freekey AI — product partner, end to end',
+  intro: 'I lead product discussions end to end — from pipeline and user perspective to wireframes, UI, frontend, decks and demo videos. Four products, all built and running.',
+  role: 'Product design & automation · UI/UX, web, decks, video',
+  characters: {
+    title: 'Fold, Pip and Loop — one system, three personalities',
+    role: 'Character & brand design · model sheets, expression states, UI icons',
+    status: 'Built · in product',
+    copy: 'Three AI mentors students choose by coaching style — Fold (Focused Coach), Pip (Calm Companion), Loop (Creative Explorer). Full character system: consistent silhouettes from 24px icon to hero pose, six expression states each.',
+  },
+  student: {
+    title: 'An AI mentor students choose, not a chatbot they tolerate',
+    role: 'Product design · flow architecture, wireframes, final UI, developer handoff',
+    status: 'UI developed · developer handoff given · product in development',
+    copy: '223 screen states and 126 routes across account, home, mentor chat and voice calls, copy self-check, own tests and PYQ, teacher mocks, practice and recovery — low-fi flow map first, then final UI with every empty, error and edge state. Hinglish microcopy, honest empty states, school connection that never blocks learning.',
+  },
+  copycheck: {
+    title: 'From paper copies to released results, without the register',
+    role: 'Product design · desktop + mobile, 36 screens',
+    status: 'Built and running',
+    copy: 'Teachers create a test, assign it online or offline, scan answer copies as they arrive, review AI checking question by question, release results, and see class analysis — one flow for both exam modes.',
+  },
+  cms: {
+    title: 'Ask once. Tap to shape it. Confirm before it leaves.',
+    role: 'Product design · UX architecture, generative-UI chat',
+    status: 'Built and running · revamp ongoing',
+    copy: '48 teaching jobs behind three modes — Create, Organize, Execute. AI replies with screens and chips, and a confirm card stands between every generation and the student. Exports to the formats teachers already use, from Classplus to Telegram.',
+  },
+  sales: {
+    title: 'A WhatsApp ‘hello’ answered in a minute, proof before price',
+    role: 'AI automation design · lead conversion system',
+    status: 'Built and running',
+    copy: 'An agent handles first reply, demo booking and follow-ups across WhatsApp and social; people step in where trust matters. Designed around platform rules — 24-hour windows, templates, human handoff — not against them.',
+  },
+};
+
+export const social = {
+  title: 'Social media, managed like a product',
+  lead: 'I run these pages myself — strategy, design, reels, captions, posting. The same system I sell is the system you can scroll.',
+  pages: [
+    { handle: '@raunaklogs', href: 'https://www.instagram.com/raunaklogs/', note: 'My founder page: AI, startups, building SYINQ in public. Reels are the discovery engine; shares and saves carry it.' },
+    { handle: '@syinq.in', href: 'https://www.instagram.com/syinq.in/', note: 'SYINQ’s brand page for campus and workplace riders: verified people, split costs, ride together.' },
+    { handle: '@__astatine.__', href: 'https://www.instagram.com/__astatine.__/', note: 'My AI companion’s page, run as a character, not a logo.' },
+  ],
+  offer: 'What clients get: content direction (what to post, when, how), a design system for posts, reel scripts and hooks, and automation behind comments and DMs. You create, we direct — nothing publishes without your approval.',
 };
 
 export const agentPipeline = [
@@ -206,17 +282,11 @@ export const tools = [
 
 export const logoOf = (name: string) => tools.find((t) => t.name === name)?.logo ?? '';
 
-export type RecordKind = 'Role' | 'Milestone' | 'Award' | 'Education';
+export type RecordKind = 'Role' | 'Milestone' | 'Award';
 export const timeline: { year: string; kind: RecordKind; title: string; org?: string; note: string }[] = [
-  { year: '2021', kind: 'Education', title: 'Started B.Tech in Computer Science', org: 'Bennett University', note: 'Cybersecurity specialisation. Graduated in 2025 with a CGPA of 8.4.' },
-  { year: '2021', kind: 'Role', title: 'Campus design lead', org: 'BU Sports Committee, Silhouette, Alan Turing Club', note: 'Visual identity and event communication. Also worked Mood Indigo operations at IIT Bombay.' },
-  { year: '2022', kind: 'Role', title: 'Co-convener, Bennovate E-Summit', org: 'Bennett University', note: 'Helped run the entrepreneurship summit and its event team, 2022 to 2024.' },
-  { year: '2023', kind: 'Role', title: 'Cybersecurity research intern', org: 'SecureNet Innovations', note: 'Penetration testing, vulnerability assessments and network audits, with written mitigations.' },
-  { year: '2024', kind: 'Role', title: 'Founding member, product and design', org: 'CrownCast', note: 'Creator monetisation platform. Led product and design across mobile and web.' },
   { year: '2024', kind: 'Milestone', title: 'Incorporated Rasync Global Solutions', org: 'SYINQ', note: 'Formalised SYINQ and became Co-founder and CEO. Represented it at Bennovate 3.0.' },
-  { year: '2025', kind: 'Milestone', title: 'Launched SYINQ on iOS and Android', org: 'SYINQ', note: 'Graduated the same year. Showcased SYINQ at the UP International Trade Show.' },
+  { year: '2025', kind: 'Milestone', title: 'Launched SYINQ on iOS and Android', org: 'SYINQ', note: 'Graduated in Computer Science from Bennett University the same year. Showcased SYINQ at the UP International Trade Show.' },
   { year: '2025', kind: 'Award', title: 'Vice Chancellor Silver Medal', org: 'Bennett University', note: 'For Innovation and Entrepreneurship, for co-founding SYINQ and taking it to market.' },
-  { year: '2025', kind: 'Award', title: 'PW School of Startups', org: 'Bennett nominee', note: 'Pitched SYINQ and completed startup, finance and design-thinking sessions.' },
   { year: '2026', kind: 'Award', title: 'IIT Kanpur AIIDE Cohort 5', org: 'Shortlisted', note: 'SYINQ shortlisted. Talks with Transsion leadership on emerging-market scale.' },
   { year: '2026', kind: 'Milestone', title: 'Moved my work onto agents', org: 'OpenAI, Anthropic, Google DeepMind', note: 'Agents, automation and orchestration now run my video, client builds and company operations.' },
   { year: 'Now', kind: 'Role', title: 'Freelance product and web designer', org: 'Freekey AI, Jhunjhunwala Legal, 3Tattava and others', note: 'Brand, UI and websites, designed in Figma and shipped, alongside running SYINQ.' },

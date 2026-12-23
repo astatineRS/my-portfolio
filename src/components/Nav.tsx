@@ -7,8 +7,9 @@ import { ScrollProgress } from './motion';
 
 const links = [
   { href: '#syinq', label: 'SYINQ' },
+  { href: '#freekey', label: 'Freekey' },
+  { href: '#services', label: 'Services' },
   { href: '#work', label: 'Work' },
-  { href: '#craft', label: 'Craft' },
   { href: '#agents', label: 'Agents' },
   { href: '#record', label: 'Record' },
 ];
@@ -34,7 +35,7 @@ export default function Nav() {
           RAUNAK<span className="text-lanyard">.</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="rounded-full px-3.5 py-2 text-[15px] font-medium text-mist transition-colors hover:text-stock">
@@ -42,21 +43,16 @@ export default function Nav() {
               </a>
             </li>
           ))}
-          <li>
-            <a href={contact.resume} className="rounded-full px-3.5 py-2 text-[15px] font-medium text-mist transition-colors hover:text-stock">
-              Resume
-            </a>
-          </li>
           <li className="ml-2">
-            <a href={`mailto:${contact.email}`} className="btn-primary !py-2 text-[15px]">
-              Email me
+            <a href={contact.booking} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 text-[15px]">
+              Book a call
             </a>
           </li>
         </ul>
 
         <button
           type="button"
-          className="-mr-2 rounded-full p-2 text-stock md:hidden"
+          className="-mr-2 rounded-full p-2 text-stock lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -67,9 +63,9 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-field-deep px-4 pb-8 pt-4 md:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-field-deep px-4 pb-8 pt-4 lg:hidden">
           <ul className="space-y-1">
-            {[...links, { href: contact.resume, label: 'Resume' }].map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
@@ -81,8 +77,8 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a href={`mailto:${contact.email}`} className="btn-primary mt-6">
-            Email me
+          <a href={contact.booking} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+            Book a call
           </a>
         </div>
       )}

@@ -85,7 +85,7 @@ export default function IdCard() {
                 </div>
                 <div>
                   <dt className="data text-[11px] text-ink-soft">Practice</dt>
-                  <dd className="text-[13px] font-semibold leading-tight">Product, UI and web design</dd>
+                  <dd className="text-[13px] font-semibold leading-tight">Product, web, AI automation, social</dd>
                 </div>
                 <div>
                   <dt className="data text-[11px] text-ink-soft">Works with</dt>
@@ -95,7 +95,7 @@ export default function IdCard() {
                   <div>
                     <dt className="data text-[11px] text-ink-soft">Status</dt>
                     <dd className="flex items-center gap-1 text-[13px] font-semibold leading-tight">
-                      <SealCheck size={16} weight="fill" className="text-[#7d5c00]" aria-hidden="true" /> Shipping
+                      <SealCheck size={16} weight="fill" className="text-[#7d5c00]" aria-hidden="true" /> Available
                     </dd>
                   </div>
                 </div>

@@ -7,7 +7,7 @@ const route = 'M 40 250 C 90 250, 110 200, 160 200 S 230 120, 300 130 S 420 160,
 const stops = [
   { x: 40, y: 250, label: 'Home' },
   { x: 300, y: 130, label: 'Pickup' },
-  { x: 610, y: 60, label: 'Campus' },
+  { x: 610, y: 60, label: 'Work' },
 ];
 
 /* Illustration in code: a city grid, a commute drawn across it, a car on the route. */
@@ -16,7 +16,7 @@ export default function Route() {
 
   return (
     <div ref={ref} className="relative h-[340px] overflow-hidden rounded-[12px] bg-[#16211f]">
-      <svg viewBox="0 0 650 320" className="h-full w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map: a commute route from home through a pickup to campus">
+      <svg viewBox="0 0 650 320" className="h-full w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map: a commute route from home through a pickup to work">
         {/* City blocks */}
         {Array.from({ length: 9 }).map((_, c) =>
           Array.from({ length: 5 }).map((_, r) => (
