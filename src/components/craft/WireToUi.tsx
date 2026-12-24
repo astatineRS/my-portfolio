@@ -33,7 +33,7 @@ export default function WireToUi() {
                   </div>
                   <div>
                     <p className="text-[15px] font-bold">8:30 AM</p>
-                    <p className="text-[12px] text-[#5b6b85]">Home to Bennett University</p>
+                    <p className="text-[12px] text-[#5b6b85]">Home to office</p>
                   </div>
                 </div>
                 <div className="mt-3 flex gap-2 text-[11px] font-semibold">

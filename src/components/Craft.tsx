@@ -38,7 +38,7 @@ export default function Craft() {
   return (
     <section id="craft" aria-labelledby="craft-title" className="border-t border-line py-24 md:py-32">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
-        <RevealText id="craft-title" text="From research to production, live." className="display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
+        <RevealText id="craft-title" text="From research to production, live." className="display max-w-[20ch] text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.05] text-stock" />
         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist">
           Every tile below is running in code, not a screenshot. It is the same chain I follow on every project: listen, map, wireframe, design the
           system, then make it move.
