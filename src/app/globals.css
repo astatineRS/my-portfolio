@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 /*
-  One committed scheme: the portfolio sits on the teal of the portrait backdrop.
-  Case files are card stock laid on that field. Yellow is reserved for verified
-  marks and the primary action.
+  One committed scheme: a black flip-dot board. Yellow marks lit discs and the primary action.
 */
 :root {
-  --field: #1e2b29;
-  --field-deep: #151f1d;
-  --field-raise: #263634;
-  --stock: #e4e9e3;
+  --field: #0b0f0e;
+  --field-deep: #0f1413;
+  --field-raise: #1b2321;
+  --stock: #eef1ec;
   --stock-dim: #cfd6cf;
   --ink: #111816;
-  --ink-soft: #3d4a47;
-  --lanyard: #f2c53d;
-  --mist: #a7b8b3;
+  --lanyard: #f2d43d;
+  --mist: #9fada8;
   --line: rgba(228, 233, 227, 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --quick: 0.2s;
+  --base: 0.3s;
   color-scheme: dark;
 }
 
@@ -83,16 +83,64 @@
 }
 
 @layer components {
+  /* A new screen fades in over the last one. */
+  .swap-in {
+    animation: swap-in 0.5s var(--ease);
+  }
+
+  @keyframes swap-in {
+    from { opacity: 0; }
+  }
+
+  .shot-zoom {
+    transition: scale 0.5s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .group:hover .shot-zoom {
+      scale: 1.03;
+    }
+  }
+
+  .story-bar {
+    animation: fill-x linear forwards;
+  }
+
+  .browser-load {
+    animation: fill-x 0.8s var(--ease) forwards;
+  }
+
+  @keyframes fill-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .browse {
+    animation: browse 6.4s cubic-bezier(0.45, 0, 0.25, 1) 1s both;
+  }
+
+  @keyframes browse {
+    to { transform: translateY(-34%); }
+  }
+
+  .pulse {
+    stroke-dasharray: 9 200;
+    stroke-dashoffset: 10;
+    animation: pulse 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  @keyframes pulse {
+    60%, 100% { stroke-dashoffset: -101; }
+  }
+
   .display {
     font-family: var(--font-display), system-ui, sans-serif;
-    font-variation-settings: 'wdth' 75, 'opsz' 96;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   .display-wide {
     font-family: var(--font-display), system-ui, sans-serif;
-    font-variation-settings: 'wdth' 100, 'opsz' 96;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   .data {
@@ -100,12 +148,11 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Card stock surface used for every case file. */
-  .stock {
-    background: var(--stock);
-    color: var(--ink);
-    border-radius: 14px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 24px 48px -28px rgba(5, 12, 11, 0.7);
+  /* One case study, set straight on the board. */
+  .case {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    color: var(--stock);
   }
 
   .btn-primary {
@@ -117,11 +164,11 @@
     color: var(--ink);
     padding: 0.8rem 1.35rem;
     font-weight: 650;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+    transition: transform var(--base) var(--ease), background-color var(--quick);
   }
 
   .btn-primary:hover {
-    background: #f7d35f;
+    background: #ffe45c;
   }
 
   .btn-primary:active {
@@ -137,7 +184,7 @@
     padding: 0.8rem 1.35rem;
     font-weight: 600;
     box-shadow: inset 0 0 0 1px var(--line);
-    transition: box-shadow 0.3s, background-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: box-shadow var(--quick), background-color var(--quick), transform var(--base) var(--ease);
   }
 
   .btn-ghost:hover {
@@ -149,30 +196,124 @@
     transform: scale(0.98);
   }
 
-  /* Punched hole at the top of a card, the way a lanyard clip sits. */
-  .punch {
-    width: 56px;
-    height: 12px;
-    border-radius: 999px;
-    background: var(--field);
-    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
-  }
-
   /* Long screenshots scroll inside their frame on hover or keyboard focus. */
   .scroll-shot {
-    transition: transform 9s cubic-bezier(0.45, 0, 0.25, 1);
+    transition: transform 1.2s var(--ease);
     transform: translateY(0);
   }
 
-  .scroll-frame:hover .scroll-shot,
   .scroll-frame:focus-visible .scroll-shot {
     transform: translateY(calc(-100% + var(--frame-h, 420px)));
+    transition: transform 9s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--stock);
+    padding: 0.85rem 1.5rem;
+    font-weight: 600;
+    transition: background-color var(--quick), transform var(--base) var(--ease);
+  }
+
+  .btn-ink:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary svg,
+  .btn-ghost svg,
+  .btn-ink svg,
+  .arrow-out,
+  .nudge {
+    transition: translate var(--base) var(--ease);
+  }
+
+  /* Uses translate, not transform, so entrance animations cannot override it. */
+  .lift {
+    transition: translate var(--base) var(--ease);
+  }
+
+  .outline-card {
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow var(--quick), background-color var(--quick);
+  }
+
+  @media (hover: hover) {
+    .scroll-frame:hover .scroll-shot {
+      transform: translateY(calc(-100% + var(--frame-h, 420px)));
+      transition: transform 9s cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    .lift:hover {
+      translate: 0 -5px;
+    }
+
+    .outline-card:hover {
+      background: rgba(228, 233, 227, 0.05);
+      box-shadow: inset 0 0 0 1px rgba(228, 233, 227, 0.32);
+    }
+
+    .btn-ink:hover {
+      background: var(--field);
+    }
+
+    .group:hover .nudge {
+      translate: 6px 0;
+    }
+
+    .btn-primary:hover svg,
+    .btn-ghost:hover svg,
+    .btn-ink:hover svg,
+    .outline-card:hover .arrow-out {
+      translate: 2px -2px;
+    }
+  }
+
+  .tile,
+  .price {
+    transition: background-color var(--quick);
+  }
+
+  @media (hover: hover) {
+    .tile.bg-field-deep:hover {
+      background: var(--field-raise);
+    }
+  }
+
+  .route-car {
+    offset-rotate: auto;
+    animation: route-car 3.6s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  }
+
+  @keyframes route-car {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
   }
 
   .rail {
     scrollbar-width: thin;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
     overscroll-behavior-x: contain;
+  }
+
+  @media (min-width: 640px) {
+    .rail { scroll-padding-inline: 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .rail { scroll-padding-inline: 2.5rem; }
+  }
+
+  .rail-bare {
+    scrollbar-width: none;
+  }
+
+  .rail-bare::-webkit-scrollbar {
+    display: none;
   }
 
   .rail > * {
@@ -193,5 +334,14 @@
   .scroll-frame:hover .scroll-shot,
   .scroll-frame:focus-visible .scroll-shot {
     transform: none;
+  }
+
+  .browse,
+  .swap-in {
+    animation: none !important;
+  }
+
+  .lift:hover {
+    translate: none;
   }
 }

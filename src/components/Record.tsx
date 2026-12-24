@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Briefcase, Certificate, Flag, Medal } from '@phosphor-icons/react';
 import { badges, timeline, type RecordKind } from '@/content';
+import { dur, ease, follow } from '@/timing';
 import { RevealText, Rise } from './motion';
 
-const ease = [0.16, 1, 0.3, 1] as const;
 const kindIcon: Record<RecordKind, React.ReactNode> = {
   Role: <Briefcase size={16} weight="bold" />,
   Milestone: <Flag size={16} weight="bold" />,
@@ -30,7 +30,7 @@ function Entry({ i, onActive, active }: { i: number; onActive: (i: number) => vo
       {/* Node on the rail */}
       <span
         aria-hidden="true"
-        className={`absolute left-0 top-1 flex h-[30px] w-[30px] items-center justify-center rounded-full transition-all duration-500 sm:left-[4px] ${
+        className={`absolute left-0 top-1 flex h-[30px] w-[30px] items-center justify-center rounded-full transition-[transform,background-color,color] duration-300 sm:left-[4px] ${
           active ? 'scale-110 bg-lanyard text-ink' : seen ? 'bg-field-raise text-stock' : 'bg-field-deep text-mist shadow-[inset_0_0_0_1px_var(--line)]'
         }`}
       >
@@ -39,15 +39,15 @@ function Entry({ i, onActive, active }: { i: number; onActive: (i: number) => vo
       <motion.div
         initial={reduce ? false : { opacity: 0, x: 24 }}
         animate={seen ? { opacity: 1, x: 0 } : undefined}
-        transition={{ duration: 0.8, ease }}
-        className={`rounded-[14px] p-5 transition-colors duration-500 sm:p-6 ${active ? 'bg-field-raise' : 'bg-transparent'}`}
+        transition={{ duration: dur.enter, ease }}
+        className={`rounded-[14px] p-5 transition-colors duration-300 sm:p-6 ${active ? 'bg-field-raise' : 'bg-transparent'}`}
       >
         <p className="data flex items-center gap-2 text-[12px] text-mist">
           <span className="text-lanyard">{e.year}</span>
           <span aria-hidden="true">/</span>
           {e.kind}
         </p>
-        <h3 className="display-wide mt-2 text-[clamp(1.35rem,2.4vw,1.8rem)] font-bold leading-tight text-stock">{e.title}</h3>
+        <h2 className="display-wide mt-2 text-[clamp(1.35rem,2.4vw,1.8rem)] font-bold leading-tight text-stock">{e.title}</h2>
         {e.org && <p className="mt-1 text-[15px] font-medium text-mist">{e.org}</p>}
         <p className="mt-3 max-w-[56ch] text-[15.5px] leading-relaxed text-stock/80">{e.note}</p>
       </motion.div>
@@ -59,7 +59,7 @@ export default function Record() {
   const listRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 55%', 'end 55%'] });
-  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const fill = useSpring(scrollYProgress, follow);
   const year = timeline[active].year;
   const kindCounts = timeline.slice(0, active + 1).reduce<Record<string, number>>((a, e) => ((a[e.kind] = (a[e.kind] || 0) + 1), a), {});
 
@@ -69,7 +69,7 @@ export default function Record() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           {/* Sticky year counter */}
           <div className="lg:sticky lg:top-24 lg:h-[calc(100dvh-8rem)] lg:self-start">
-            <RevealText id="record-title" text="The record." className="display text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
+            <RevealText id="record-title" text="The record." className="display text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.05] text-stock" />
             <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-mist">The milestones that matter, in order.</p>
             <div className="mt-10 hidden lg:block" aria-hidden="true">
               <div className="relative h-[clamp(7rem,13vw,11rem)] overflow-hidden">
@@ -79,8 +79,8 @@ export default function Record() {
                     initial={{ y: '100%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
-                    transition={{ duration: 0.6, ease }}
-                    className="display absolute inset-0 text-[clamp(7rem,13vw,11rem)] font-extrabold leading-none text-lanyard"
+                    transition={{ duration: dur.enter, ease }}
+                    className="display absolute inset-0 text-[clamp(7rem,13vw,11rem)] font-semibold leading-none text-lanyard"
                   >
                     {year}
                   </motion.p>
@@ -89,7 +89,7 @@ export default function Record() {
               <dl className="mt-8 grid max-w-[400px] grid-cols-3 gap-3">
                 {(['Role', 'Milestone', 'Award'] as RecordKind[]).map((k) => (
                   <div key={k} className="rounded-[12px] p-3 shadow-[inset_0_0_0_1px_var(--line)]">
-                    <dd className="display text-[30px] font-extrabold leading-none text-stock">{kindCounts[k] || 0}</dd>
+                    <dd className="display text-[30px] font-semibold leading-none text-stock">{kindCounts[k] || 0}</dd>
                     <dt className="data mt-1 text-[11px] text-mist">{{ Role: 'Roles', Milestone: 'Milestones', Award: 'Awards' }[k]}</dt>
                   </div>
                 ))}
@@ -112,13 +112,13 @@ export default function Record() {
 
         {/* Credentials shelf */}
         <div className="mt-16">
-          <h3 className="display-wide flex items-center gap-2 text-2xl font-bold text-stock">
+          <h2 className="display-wide flex items-center gap-2 text-2xl font-bold text-stock">
             <Certificate size={26} aria-hidden="true" className="text-lanyard" /> Certifications
-          </h3>
+          </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {badges.map((b, i) => (
               <li key={b.title}>
-                <Rise i={i} className="stock group flex h-full flex-col p-5 transition-transform duration-500 ease-out hover:-translate-y-1">
+                <Rise i={i} className="outline-card group flex h-full flex-col rounded-[14px] p-5">
                   <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[10px] bg-white">
                     {b.icon ? (
                       <Image src={b.icon} alt="" width={40} height={40} className="h-9 w-9 object-contain" />
@@ -126,8 +126,8 @@ export default function Record() {
                       <Certificate size={24} className="text-ink" aria-hidden="true" />
                     )}
                   </span>
-                  <p className="mt-4 font-semibold leading-snug">{b.title}</p>
-                  <p className="mt-1 text-[14px] text-ink-soft">{b.issuer}</p>
+                  <p className="mt-4 font-semibold leading-snug text-stock">{b.title}</p>
+                  <p className="mt-1 text-[14px] text-mist">{b.issuer}</p>
                   {b.href && (
                     <a href={b.href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 pt-4 text-[14px] font-semibold underline">
                       Verify on Credly <ArrowUpRight size={14} aria-hidden="true" />

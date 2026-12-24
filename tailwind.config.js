@@ -1,18 +1,20 @@
+// Lets utilities such as bg-field/90 work with the CSS variables.
+const alpha = (name) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        field: 'var(--field)',
-        'field-deep': 'var(--field-deep)',
-        'field-raise': 'var(--field-raise)',
-        stock: 'var(--stock)',
-        'stock-dim': 'var(--stock-dim)',
-        ink: 'var(--ink)',
-        'ink-soft': 'var(--ink-soft)',
-        lanyard: 'var(--lanyard)',
-        mist: 'var(--mist)',
+        field: alpha('--field'),
+        'field-deep': alpha('--field-deep'),
+        'field-raise': alpha('--field-raise'),
+        stock: alpha('--stock'),
+        'stock-dim': alpha('--stock-dim'),
+        ink: alpha('--ink'),
+        lanyard: alpha('--lanyard'),
+        mist: alpha('--mist'),
         line: 'var(--line)',
       },
       fontFamily: {

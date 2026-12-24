@@ -20,7 +20,7 @@ export default function Route() {
         {/* City blocks */}
         {Array.from({ length: 9 }).map((_, c) =>
           Array.from({ length: 5 }).map((_, r) => (
-            <rect key={`${c}-${r}`} x={c * 74 + 6} y={r * 66 + 6} width={62 - ((c + r) % 3) * 8} height={54 - ((c * r) % 2) * 10} rx="6" fill="#1e2b29" />
+            <rect key={`${c}-${r}`} x={c * 74 + 6} y={r * 66 + 6} width={62 - ((c + r) % 3) * 8} height={54 - ((c * r) % 2) * 10} rx="6" fill="#19211f" />
           )),
         )}
         {/* River */}
@@ -39,10 +39,10 @@ export default function Route() {
           transition={{ duration: 3.6, ease: [0.45, 0, 0.25, 1] }}
         />
         {!reduce && (
-          <motion.g key={`c-${tick}`} style={{ offsetPath: `path('${route}')`, offsetRotate: 'auto' } as React.CSSProperties} initial={{ offsetDistance: '0%' }} animate={{ offsetDistance: '100%' }} transition={{ duration: 3.6, ease: [0.45, 0, 0.25, 1] }}>
+          <g key={`c-${tick}`} className="route-car" style={{ offsetPath: `path('${route}')` }}>
             <rect x="-10" y="-6" width="20" height="12" rx="4" fill="var(--stock)" />
             <rect x="2" y="-4" width="5" height="8" rx="1.5" fill="#16211f" />
-          </motion.g>
+          </g>
         )}
         {stops.map((s, i) => (
           <motion.g key={`${s.label}-${tick}`} initial={reduce ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.2 + i * 1.5, type: 'spring', stiffness: 260, damping: 14 }} style={{ transformOrigin: `${s.x}px ${s.y}px` }}>

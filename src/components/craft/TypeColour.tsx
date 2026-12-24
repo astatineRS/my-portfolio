@@ -19,7 +19,7 @@ export default function TypeColour() {
     <div ref={ref} className="flex h-[340px] flex-col justify-between">
       <motion.p
         aria-hidden="true"
-        className="text-[118px] font-extrabold leading-none text-stock"
+        className="text-[118px] font-semibold leading-none text-stock"
         style={{ fontFamily: 'var(--font-display)' }}
         animate={reduce ? undefined : { fontVariationSettings: ["'wdth' 75, 'opsz' 96", "'wdth' 100, 'opsz' 96", "'wdth' 75, 'opsz' 96"], fontWeight: [800, 300, 800] }}
         transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}

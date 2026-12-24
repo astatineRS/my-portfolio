@@ -1,3 +1,5 @@
+import type { SceneName } from './dots/scenes';
+
 // Every fact on the page lives here. Sources: resume.pdf, the live sites,
 // and the Figma files Raunak supplied. Nothing below is invented.
 
@@ -10,25 +12,27 @@ export const contact = {
 };
 
 export const hero = {
-  headline: 'From sketch to store — product design plus AI automation, built and shipped.',
-  sub: 'Founder of SYINQ (live on iOS & Android). My team and I help startups and brands ship product design, websites and AI automations — designed in Figma, built and shipped, nothing goes live without my sign-off.',
-  status: 'Available for client projects · Replies within 24 hours',
-  practice: 'Product design · Web development · AI automation · Social media',
+  headline: 'From sketch to store.',
+  lines: ['From sketch', 'to store.'],
+  sub: 'I design products, make them move, and ship them with my team.',
 };
 
 export const services = {
-  intro: 'I design products and automate the work behind them.',
-  menu: ['UI/UX', 'Product design', 'Graphic design', 'Website development', 'Frontend', 'AI automations', 'Social media management', 'Pitch & demo decks', 'Demo videos'],
-  heading: 'Your product partner for design, development, and the agents that run it.',
-  lead: 'One team for product, brand, content and automation — you don’t hire four freelancers and manage the gaps. I lead, my team delivers, nothing ships without my sign-off.',
+  heading: 'Ways to work together.',
   packages: [
-    { name: 'Product Design Pod', detail: 'UI/UX and product design for apps and dashboards: product discussions, wireframes to final UI, design system, developer handoff.', price: 'From ₹1.5L/month' },
-    { name: 'Brand + Website + Automation System', detail: 'Identity, website development, and the AI workflows behind your content and leads.', price: 'From ₹2L/month' },
-    { name: 'Social Media Direction', detail: 'Content system, post design, reel scripts and comment/DM automation for your page. You create, we direct.', price: 'From ₹75k/month' },
-    { name: 'Launch Sprint', detail: 'Landing page, demo deck, demo video and automation setup for a launch.', price: 'From ₹75k, 2–3 weeks' },
+    { name: 'Product Design Pod', detail: 'Wireframes to final UI, design system and developer handoff for apps and dashboards.', price: 'From ₹1.5L/month' },
+    { name: 'Brand + Website + Automation', detail: 'Identity, website, and the AI workflows behind your content and leads.', price: 'From ₹2L/month' },
+    { name: 'Social Media Direction', detail: 'Content system, post design, reel scripts and comment/DM automation. You create, we direct.', price: 'From ₹75k/month' },
+    { name: 'Launch Sprint', detail: 'Landing page, demo deck, demo video and automation, in 2 to 3 weeks.', price: 'From ₹75k' },
   ],
-  promise: 'Every engagement: weekly demos, async updates, you approve before anything ships.',
+  promise: 'Weekly demos, async updates, and you approve before anything ships.',
+  sling: 'Pull the plane back and let go to email me.',
   brief: 'Send your project, timeline and budget range. Replies within 24 hours.',
+};
+
+export const about = {
+  title: 'I design, build and ship.',
+  lead: 'UI/UX designer and founder of SYINQ, based in Noida. I work with a small team and a desk full of AI agents, and nothing goes live without my sign-off.',
 };
 
 export const briefMailto = `mailto:${contact.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent('Project:\nTimeline:\nBudget range:\n')}`;
@@ -37,7 +41,9 @@ export const syinq = {
   site: 'https://syinq.com',
   appStore: 'https://apps.apple.com/in/app/syinq/id6755780778',
   playStore: 'https://play.google.com/store/apps/details?id=com.rasync.sync',
-  positioning: 'SYINQ is built for campuses and workplaces — students and professionals who study or work near each other, travelling with verified people.',
+  headline: 'SYINQ verifies who you ride with.',
+  role: 'I co-founded it in 2024 and run product, design and the company. It is live on iOS and Android.',
+  positioning: 'SYINQ is built for campuses and workplaces. Students and professionals who study or work near each other travel with verified people.',
   sketchStory: 'It started as rough sketches on notebook pages and went through 8 to 10 iterations before the current main UI.',
   sketches: [
     { sketch: '/work/syinq/sketch/find.webp', sw: 600, sh: 827, app: '/work/syinq/app/find.webp', ah: 1212, label: 'Find a pool' },
@@ -46,11 +52,13 @@ export const syinq = {
   ],
   screens: [
     { src: '/work/syinq/01_plan.jpg', caption: 'Plan a regular commute once' },
-    { src: '/work/syinq/04_matching.jpg', caption: 'Matching starts before you search' },
-    { src: '/work/syinq/05_profile.jpg', caption: 'A profile people can trust' },
+    { src: '/work/syinq/app/new-ride.webp', caption: 'Set home, work or campus, and your days' },
+    { src: '/work/syinq/app/find-host.webp', caption: 'Riders find a Host for the day' },
+    { src: '/work/syinq/app/offer-seats.webp', caption: 'Hosts offer their empty seats' },
     { src: '/work/syinq/06_vehicle.jpg', caption: 'Hosts add a verified vehicle' },
-    { src: '/work/syinq/07_seats.jpg', caption: 'Offer the seats you have' },
-    { src: '/work/syinq/08_upi.jpg', caption: 'Payouts straight to UPI' },
+    { src: '/work/syinq/app/cabpool.webp', caption: 'Start a CabPool' },
+    { src: '/work/syinq/app/manage.webp', caption: 'Pause or manage planned rides' },
+    { src: '/work/syinq/app/profile.webp', caption: 'Verified profile, vehicle and payouts' },
   ],
   trust: [
     'Campus or work email verification',
@@ -72,6 +80,7 @@ export const syinq = {
 export type CaseFile = {
   id: string;
   client: string;
+  name: string;
   title: string;
   summary: string;
   role: string;
@@ -83,6 +92,7 @@ export type CaseFile = {
 export const cases: Record<string, CaseFile> = {
   freekey: {
     id: 'freekey',
+    name: 'Freekey AI',
     client: 'Freekey AI',
     title: 'The Freekey website, designed and built',
     summary:
@@ -94,6 +104,7 @@ export const cases: Record<string, CaseFile> = {
   },
   jjl: {
     id: 'jjl',
+    name: 'Jhunjhunwala Legal',
     client: 'Business law practice',
     title: 'Jhunjhunwala Legal, online within Bar Council rules',
     summary:
@@ -105,6 +116,7 @@ export const cases: Record<string, CaseFile> = {
   },
   tattva: {
     id: 'tattva',
+    name: '3Tattava',
     client: 'Performance Ayurveda',
     title: '3Tattava, from stick pack to storefront',
     summary:
@@ -116,6 +128,7 @@ export const cases: Record<string, CaseFile> = {
   },
   salon: {
     id: 'salon',
+    name: 'SalonMate',
     client: 'SalonMate',
     title: 'Booking a haircut without a phone call',
     summary:
@@ -126,6 +139,7 @@ export const cases: Record<string, CaseFile> = {
   },
   news: {
     id: 'news',
+    name: 'Daily Dose of Reality',
     client: 'Daily Dose of Reality',
     title: 'A news brand, its site and its reading view',
     summary: 'Logo set for a news channel, a responsive news home, and a focused article view built for long reads on a phone.',
@@ -135,6 +149,7 @@ export const cases: Record<string, CaseFile> = {
   },
   village: {
     id: 'village',
+    name: 'Village Angel',
     client: 'Village Angel',
     title: 'A credit card that looks worth carrying',
     summary: 'Card design for a zero-interest EMI product: crown mark, gold front, functional back with signature panel and support details.',
@@ -144,51 +159,103 @@ export const cases: Record<string, CaseFile> = {
   },
 };
 
+export const pages = {
+  syinq: { path: '/syinq', label: 'SYINQ', title: 'SYINQ, from notebook sketch to live app | Raunak Shukla', description: 'How SYINQ, a verified ride-sharing app for campuses and workplaces, went from notebook sketches to iOS and Android.' },
+  work: { path: '/work', label: 'Work', title: 'Work: product design, websites and automation | Raunak Shukla', description: 'Freekey AI, Jhunjhunwala Legal, 3Tattava and more: product design, websites, brands, AI automation and social media.' },
+  about: { path: '/about', label: 'About', title: 'About and process | Raunak Shukla', description: 'Who Raunak Shukla is, his record so far, and the design process behind his work.' },
+};
+
+type Skill = { scene: SceneName; name: string; line: string; alt: string; href: string; wide?: boolean; yellow?: boolean };
+const skills: Skill[] = [
+  { scene: 'wireframe', name: 'Wireframes', line: 'I draw the structure first', alt: 'A cursor drawing a page layout, block by block', href: '/work#freekey' },
+  { scene: 'ui', name: 'Interfaces', line: 'Every control does something', alt: 'A switch, a slider and a button changing a live preview', href: '/syinq', wide: true, yellow: true },
+  { scene: 'motion', name: 'Motion', line: 'I tune the timing until it feels right', alt: 'A cursor bending a timing curve while shapes beside it start to spring', href: '/about#craft', wide: true },
+  { scene: 'website', name: 'Websites', line: 'Built to fit every screen', alt: 'A web page being dragged from laptop width to phone width', href: '/work#clients' },
+  { scene: 'automation', name: 'AI automation', line: 'Agents that reply, book and report', alt: 'A robot answering a message, booking a day and sending a report', href: '/#agents', yellow: true },
+  { scene: 'social', name: 'Social media', line: 'Made, posted and looked after', alt: 'A post being made, published to a phone and liked', href: '/work#social', wide: true },
+];
+
+export const home = {
+  skillsTitle: 'What I make.',
+  skills,
+  syinqLine: 'My startup. Shared rides for campuses and workplaces, live on iOS and Android.',
+  syinqLink: 'See how it was built',
+  syinqScreens: [
+    { src: '/work/syinq/app/find-host.webp', caption: 'Riders find a Host for the day' },
+    { src: '/work/syinq/app/offer-seats.webp', caption: 'Hosts offer their empty seats' },
+    { src: '/work/syinq/app/new-ride.webp', caption: 'Set home, work or campus, and your days' },
+  ],
+  workTitle: 'Selected work.',
+  workLink: 'See all work',
+  clients: [
+    { id: 'freekey', shot: '/work/freekey/site.jpg', line: 'AI learning products and website' },
+    { id: 'jjl', shot: '/work/jjl/page.jpg', line: 'Law firm website' },
+    { id: 'tattva', shot: '/work/tattva/live.jpg', line: 'Brand, packaging and storefront' },
+    { id: 'salon', shot: '/work/salon/web.jpg', line: 'Booking app and dashboard' },
+  ],
+};
+
+export const liveSites = [
+  { name: 'Freekey', label: 'freekey.ai', href: 'https://freekey.ai', src: '/work/freekey/site.jpg' },
+  { name: 'Jhunjhunwala Legal', label: 'jhunjhunwalalegal.com', href: 'https://www.jhunjhunwalalegal.com', src: '/work/jjl/page.jpg' },
+  { name: '3Tattava', label: '3tattava.com', href: 'https://www.3tattava.com', src: '/work/tattva/live.jpg' },
+];
+
+export const work = {
+  title: 'All my work, in one place.',
+  lead: 'Products, websites, brands, automation and social pages, for clients and for myself.',
+  jump: [
+    { href: '#freekey', label: 'Freekey AI' },
+    { href: '#clients', label: 'Client work' },
+    { href: '#social', label: 'Social media' },
+  ],
+};
+
 export const freekeyCluster = {
-  title: 'Freekey AI — product partner, end to end',
-  intro: 'I lead product discussions end to end — from pipeline and user perspective to wireframes, UI, frontend, decks and demo videos. Four products, all built and running.',
+  title: 'Freekey AI: product partner, end to end',
+  intro: 'I lead product discussions end to end, from pipeline and user perspective to wireframes, UI, frontend, decks and demo videos. Four products, all built and running.',
   role: 'Product design & automation · UI/UX, web, decks, video',
   characters: {
-    title: 'Fold, Pip and Loop — one system, three personalities',
+    title: 'Fold, Pip and Loop: one system, three personalities',
     role: 'Character & brand design · model sheets, expression states, UI icons',
     status: 'Built · in product',
-    copy: 'Three AI mentors students choose by coaching style — Fold (Focused Coach), Pip (Calm Companion), Loop (Creative Explorer). Full character system: consistent silhouettes from 24px icon to hero pose, six expression states each.',
+    copy: 'Three AI mentors students choose by coaching style: Fold (Focused Coach), Pip (Calm Companion), Loop (Creative Explorer). Full character system: consistent silhouettes from 24px icon to hero pose, six expression states each.',
   },
   student: {
     title: 'An AI mentor students choose, not a chatbot they tolerate',
     role: 'Product design · flow architecture, wireframes, final UI, developer handoff',
     status: 'UI developed · developer handoff given · product in development',
-    copy: '223 screen states and 126 routes across account, home, mentor chat and voice calls, copy self-check, own tests and PYQ, teacher mocks, practice and recovery — low-fi flow map first, then final UI with every empty, error and edge state. Hinglish microcopy, honest empty states, school connection that never blocks learning.',
+    copy: '223 screen states and 126 routes across account, home, mentor chat and voice calls, copy self-check, own tests and PYQ, teacher mocks, practice and recovery. Low-fi flow map first, then final UI with every empty, error and edge state. Hinglish microcopy, honest empty states, school connection that never blocks learning.',
   },
   copycheck: {
     title: 'From paper copies to released results, without the register',
     role: 'Product design · desktop + mobile, 36 screens',
     status: 'Built and running',
-    copy: 'Teachers create a test, assign it online or offline, scan answer copies as they arrive, review AI checking question by question, release results, and see class analysis — one flow for both exam modes.',
+    copy: 'Teachers create a test, assign it online or offline, scan answer copies as they arrive, review AI checking question by question, release results, and see class analysis. One flow covers both exam modes.',
   },
   cms: {
     title: 'Ask once. Tap to shape it. Confirm before it leaves.',
     role: 'Product design · UX architecture, generative-UI chat',
     status: 'Built and running · revamp ongoing',
-    copy: '48 teaching jobs behind three modes — Create, Organize, Execute. AI replies with screens and chips, and a confirm card stands between every generation and the student. Exports to the formats teachers already use, from Classplus to Telegram.',
+    copy: '48 teaching jobs behind three modes: Create, Organize and Execute. AI replies with screens and chips, and a confirm card stands between every generation and the student. Exports to the formats teachers already use, from Classplus to Telegram.',
   },
   sales: {
     title: 'A WhatsApp ‘hello’ answered in a minute, proof before price',
     role: 'AI automation design · lead conversion system',
     status: 'Built and running',
-    copy: 'An agent handles first reply, demo booking and follow-ups across WhatsApp and social; people step in where trust matters. Designed around platform rules — 24-hour windows, templates, human handoff — not against them.',
+    copy: 'An agent handles first reply, demo booking and follow-ups across WhatsApp and social; people step in where trust matters. Designed around platform rules (24-hour windows, templates, human handoff), not against them.',
   },
 };
 
 export const social = {
   title: 'Social media, managed like a product',
-  lead: 'I run these pages myself — strategy, design, reels, captions, posting. The same system I sell is the system you can scroll.',
+  lead: 'I run these pages myself: strategy, design, reels, captions, posting. The same system I sell is the system you can scroll.',
   pages: [
     { handle: '@raunaklogs', href: 'https://www.instagram.com/raunaklogs/', note: 'My founder page: AI, startups, building SYINQ in public. Reels are the discovery engine; shares and saves carry it.' },
     { handle: '@syinq.in', href: 'https://www.instagram.com/syinq.in/', note: 'SYINQ’s brand page for campus and workplace riders: verified people, split costs, ride together.' },
     { handle: '@__astatine.__', href: 'https://www.instagram.com/__astatine.__/', note: 'My AI companion’s page, run as a character, not a logo.' },
   ],
-  offer: 'What clients get: content direction (what to post, when, how), a design system for posts, reel scripts and hooks, and automation behind comments and DMs. You create, we direct — nothing publishes without your approval.',
+  offer: 'What clients get: content direction (what to post, when, how), a design system for posts, reel scripts and hooks, and automation behind comments and DMs. You create, we direct, and nothing publishes without your approval.',
 };
 
 export const agentPipeline = [
@@ -253,6 +320,13 @@ export const certifications = [
   { title: 'AWS Cloud Quest: Cloud Practitioner', issuer: 'AWS', href: 'https://www.credly.com/badges/45b0188b-24aa-45d6-ab35-ba87fc5cef7c/linked_in' },
   { title: 'Career Edge, Young Professional', issuer: 'TCS iON' },
   { title: 'Improving Deep Neural Networks', issuer: 'DeepLearning.AI' },
+];
+
+/* Backgrounds stay on the board's own colours. */
+export const mentors = [
+  { title: 'Fold', image: '/work/freekey/mentor-fold.webp', background: '#f2d43d', color: '#111816', alt: 'A Freekey mentor character' },
+  { title: 'Pip', image: '/work/freekey/mentor-pip.webp', background: '#1b2321', color: '#f2d43d', alt: 'A Freekey mentor character' },
+  { title: 'Loop', image: '/work/freekey/mentor-loop.webp', background: '#0f1413', color: '#eef1ec', alt: 'A Freekey mentor character' },
 ];
 
 export const tools = [

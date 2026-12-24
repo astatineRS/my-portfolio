@@ -26,6 +26,9 @@ Hosted on Netlify (raunakshukla.netlify.app), deployed from GitHub `astatineRS/m
 - Remove basic college projects (drone BSSID, vulnerability scanner, Web3 marketplace, contact utility) and hobbies.
 - Do not fabricate metrics, testimonials, client quotes or milestones.
 
+## Site Structure
+Home stays short: hero, what I make, SYINQ preview, agents replay, selected work, services, contact. `/syinq` holds the SYINQ story, `/work` holds every other project plus social media, `/about` holds the record and process. Put new detail on a page, not on the home page.
+
 ## Brand Commitments
 Name: Raunak Shukla. Contact: rsworks.in@gmail.com. Links: LinkedIn linkedin.com/in/raunak-shukla, GitHub github.com/astatineRS, Behance behance.net/raunakshukla2, syinq.com. Resume at /resume.pdf.
 
@@ -41,3 +44,4 @@ Name: Raunak Shukla. Contact: rsworks.in@gmail.com. Links: LinkedIn linkedin.com
 2. Every project reads as a case study: problem, role, what was made.
 3. Founder first, designer second, AI-native operator throughout.
 4. Plain, confident language; no buzzwords.
+5. Never use em dashes or en dashes in copy, alt text or metadata. Use a full stop, comma, colon or "to".

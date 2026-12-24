@@ -6,10 +6,11 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { Check, Pause, Play } from '@phosphor-icons/react';
 import { logoOf } from '@/content';
 import { runs } from '@/agentRuns';
+import SpecularButton from './bits/SpecularButton';
 import { RevealText } from './motion';
 
 const STEP_MS = 2100;
-const ease = [0.16, 1, 0.3, 1] as const;
+import { ease } from '@/timing';
 
 function clock(s: number) {
   const m = Math.floor(s / 60);
@@ -58,17 +59,14 @@ export default function Agents() {
   const log = run.steps.slice(0, shown + 1).map((s, i) => ({ ...s, i }));
 
   return (
-    <section id="agents" aria-labelledby="agents-title" className="relative overflow-hidden border-t border-line bg-field-deep py-24 md:py-32">
+    <section id="agents" aria-labelledby="agents-title" className="relative overflow-hidden border-t border-line bg-field-deep py-20 md:py-28">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
-        <RevealText id="agents-title" text="I run my work through agents." className="display max-w-[15ch] text-[clamp(3rem,8vw,6.5rem)] font-extrabold leading-[0.88] text-stock" />
-        <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-mist">
-          Video, client websites and company operations all move through the same desk. Below is a replay of how a typical job runs: each tool does its
-          part, and nothing ships until I approve it.
-        </p>
+        <RevealText id="agents-title" text="I run my work through agents." className="display max-w-[20ch] text-[clamp(2.1rem,4.4vw,3.75rem)] font-semibold leading-[1.05] text-stock" />
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-mist">A replay of a typical job. Each tool does its part, and nothing ships until I approve it.</p>
 
-        <div role="tablist" aria-label="Choose a run" className="mt-12 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Choose a run" className="mt-10 flex flex-wrap gap-3">
           {runs.map((r, i) => (
-            <button
+            <SpecularButton
               key={r.id}
               role="tab"
               aria-selected={i === runIdx}
@@ -77,12 +75,18 @@ export default function Agents() {
                 setStep(0);
                 setPlaying(true);
               }}
-              className={`rounded-full px-4 py-2 text-[15px] font-semibold transition-colors duration-300 ${
-                i === runIdx ? 'bg-lanyard text-ink' : 'text-mist shadow-[inset_0_0_0_1px_var(--line)] hover:text-stock'
-              }`}
+              size="sm"
+              radius={999}
+              tint={i === runIdx ? '#f2d43d' : '#ffffff'}
+              tintOpacity={i === runIdx ? 1 : 0.05}
+              textColor={i === runIdx ? '#111816' : '#eef1ec'}
+              lineColor={i === runIdx ? '#ffffff' : '#f2d43d'}
+              baseColor={i === runIdx ? '#f2d43d' : '#5a6662'}
+              thickness={1.6}
+              style={{ fontWeight: 600, fontSize: 15 }}
             >
               {r.label}
-            </button>
+            </SpecularButton>
           ))}
         </div>
 
@@ -131,7 +135,7 @@ export default function Agents() {
             </svg>
 
             {/* Orchestrator in the middle */}
-            <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               <div className="relative">
                 {!reduce && playing && (
                   <motion.span
@@ -145,8 +149,10 @@ export default function Agents() {
                   <Image src="/raunak.jpg" alt="" fill sizes="80px" className="object-cover object-[50%_25%]" />
                 </div>
               </div>
-              <p className="mt-2 text-[13px] font-semibold text-stock">Raunak</p>
-              <p className="data text-[11px] text-mist">orchestrating</p>
+              <div className="absolute left-1/2 top-full mt-2 -translate-x-1/2 bg-field px-2 pb-1 text-center">
+                <p className="text-[13px] font-semibold text-stock">Raunak</p>
+                <p className="data text-[11px] text-mist">orchestrating</p>
+              </div>
             </div>
 
             {/* Tool nodes */}
@@ -154,17 +160,16 @@ export default function Agents() {
               const isActive = n.name === current.tool;
               const used = usedTools.has(n.name);
               return (
+                <div key={`${run.id}-${n.name}`} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${n.x}%`, top: `${n.y}%` }}>
                 <motion.div
-                  key={`${run.id}-${n.name}`}
-                  className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
-                  style={{ left: `${n.x}%`, top: `${n.y}%` }}
+                  className="relative"
                   initial={reduce ? false : { opacity: 0, scale: 0.6 }}
                   animate={{ opacity: used || isActive ? 1 : 0.45, scale: isActive ? 1.14 : 1 }}
                   transition={{ duration: 0.6, ease }}
                 >
                   <div
                     className={`relative flex h-11 w-11 items-center justify-center rounded-[12px] bg-field-deep transition-shadow duration-500 sm:h-14 sm:w-14 ${
-                      isActive ? 'shadow-[0_0_0_2px_var(--lanyard),0_12px_28px_-10px_rgba(242,197,61,0.55)]' : 'shadow-[inset_0_0_0_1px_var(--line)]'
+                      isActive ? 'shadow-[0_0_0_2px_var(--lanyard)]' : 'shadow-[inset_0_0_0_1px_var(--line)]'
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -175,8 +180,9 @@ export default function Agents() {
                       </span>
                     )}
                   </div>
-                  <span className={`mt-1.5 hidden whitespace-nowrap text-[12px] font-medium sm:block ${isActive ? 'text-stock' : 'text-mist'}`}>{n.name}</span>
+                  <span className={`absolute left-1/2 top-full mt-1.5 hidden -translate-x-1/2 whitespace-nowrap bg-field px-1.5 text-[12px] font-medium sm:block ${isActive ? 'text-stock' : 'text-mist'}`}>{n.name}</span>
                 </motion.div>
+                </div>
               );
             })}
           </div>

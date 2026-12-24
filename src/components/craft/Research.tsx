@@ -16,7 +16,7 @@ const notes = [
   { t: 'Plans change last minute', g: 2 },
 ];
 const groups = ['Cost', 'Trust', 'Timing'];
-const tints = ['#f2c53d', '#e4e9e3', '#b9d3c9'];
+const tints = ['#f2d43d', '#eef1ec', '#b9d3c9'];
 // Scattered positions, as stuck on the wall after interviews.
 const scatter = [
   [4, 8], [52, 4], [30, 30], [68, 32], [8, 52], [44, 58], [70, 62], [22, 78], [56, 82],

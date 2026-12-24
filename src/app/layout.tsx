@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Hanken_Grotesk, Spline_Sans_Mono } from 'next/font/google';
+import { Hanken_Grotesk, Overpass, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 import { contact, syinq } from '@/content';
+import Nav from '@/components/Nav';
+import Contact from '@/components/Contact';
 
-const display = Bricolage_Grotesque({
+const display = Overpass({
   subsets: ['latin'],
-  axes: ['wdth', 'opsz'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -62,7 +63,7 @@ const person = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1e2b29',
+  themeColor: '#0b0f0e',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -70,7 +71,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} scroll-smooth`}>
       <body className="overflow-x-hidden">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-        {children}
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-lanyard focus:px-4 focus:py-2 focus:text-ink">
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">
+          {children}
+          <Contact />
+        </main>
       </body>
     </html>
   );
